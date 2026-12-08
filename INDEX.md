@@ -2,4 +2,4 @@
 
 ## Git 与仓库维护
 
-- [change-steward](skills/change-steward/SKILL.md) 用于梳理 Git 工作区变更、划分提交范围，以及检查提交和推送的准备情况。
+- [change-steward](skills/change-steward/SKILL.md) 帮助新项目准备首次 Git 提交，也可用于梳理已有仓库的变更、划分提交范围、检查变更记录，以及判断何时可以提交或推送。
