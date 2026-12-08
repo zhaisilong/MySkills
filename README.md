@@ -38,4 +38,4 @@ fi
 
 每个技能位于 `skills/<技能名>/`，包含 `SKILL.md`，目录名与其中的 `name` 一致。技能所需的脚本、参考资料或资源按需放在同一目录内。新增技能或调整用途时，同一提交更新 [技能索引](INDEX.md)。
 
-`change-steward` 迁自 `bio-skills`。原始提交和 `v0.1.0` 标签保存在本仓库中，可用 `git show v0.1.0:CHANGELOG.md` 查看初版变更记录。
+`change-steward` 迁自 `bio-skills`。可用 `git show 8da3c78:CHANGELOG.md` 查看初版提交中的变更记录。
