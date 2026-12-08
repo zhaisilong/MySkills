@@ -1,101 +1,60 @@
 ---
 name: change-steward
-description: Prepare a project for its first Git commit, or review existing changes for commit or push. Use to define commit scope, assess changelog and version impact, and report readiness.
+description: 提交或推送前整理 Git 变更：划定范围、检查密钥与大文件、更新 CHANGELOG 和版本，判断能否提交或推送；也用于新项目首次提交。触发词：提交、推送、整理变更、commit、push。
 ---
 
 # Change Steward
 
-Use this skill as a repository-local change curator after implementation work.
-Collect, organize, and explain the finished changes, then decide whether the
-repository is ready for commit or push. Do not use this skill as a git hook, and
-do not stage, commit, push, or revert work without explicit user confirmation.
+实现完成后整理变更，判断能否提交或推送。不作为 Git hook 使用。未经用户明确确认，不暂存、不提交、不推送、不回滚。
 
-## Workflow
+## 流程
 
-1. Identify the worktree with `git rev-parse --is-inside-work-tree`.
-   - If Git reports that the project is outside a repository, recommend
-     `git init` at the project root and the changelog practice in step 4.
-     Stop there unless the user explicitly requests initialization. After
-     initialization, continue with the first-commit review.
-   - If the command returns `false` or reports another error, identify the
-     worktree or resolve the error before assessing readiness.
-   - When it returns `true`, review from the root found by
-     `git rev-parse --show-toplevel`. Inspect `git status --short --branch`,
-     staged and unstaged diffs, and the contents of relevant untracked files.
-   - If `git rev-parse --verify --quiet HEAD` succeeds, inspect recent history
-     with `git log --oneline -8` and, when an upstream exists, the outgoing
-     commits with `git log --oneline '@{upstream}..HEAD'`. For the first
-     commit, assess the proposed files directly and skip history comparisons.
-2. Identify the intended change set:
-   - Treat the user's latest request and already-reviewed edits as the primary
-     scope.
-   - Use dirty files as evidence, not as automatic scope expansion.
-   - Keep unrelated dirty files separate and call them out instead of mixing
-     them into the proposed commit.
-3. Group changes by intent:
-   - user-facing behavior, public API, or public contract
-   - CLI, configuration, schema, generated output, or directory layout
-   - runtime, infrastructure, dependency, environment, or reproducibility
-   - tests, validation, fixtures, benchmark, or smoke evidence
-   - documentation, release notes, examples, or internal refactor
-4. Decide documentation work:
-   - Recommend maintaining a changelog for every project. Use the existing
-     changelog or release notes and their format. If neither exists, suggest
-     creating `CHANGELOG.md`. Its absence blocks readiness only when the
-     project requires it.
-   - Record changes to user-visible behavior, public contracts, workflows,
-     compatibility, or important validation in the project's change record
-     when it has one.
-   - Update debugging or operations notes only when a reproducibility,
-     environment, dependency, runtime, or validation incident has a concrete
-     symptom, cause, fix, and validation trail worth preserving.
-   - Update task-specific docs when commands, schemas, layouts, setup,
-     examples, or test policy changed.
-5. Decide version impact when the repository has versioned releases:
-   - Patch for fixes, documentation/test stabilization, reproducibility fixes,
-     dependency/runtime fixes, or small compatibility adjustments.
-   - Minor for new public workflows, commands, options, schemas, layouts,
-     integrations, backends, or validation capabilities.
-   - Major only after asking the user.
-   - Detect version sources from existing project conventions, such as
-     `pyproject.toml`, `package.json`, `Cargo.toml`, `go.mod`, or obvious
-     project version files. Do not invent a versioning scheme for an
-     unversioned repository.
-6. Verify consistency:
-   - Check that docs, changelog/release notes, version files, tests, and final
-     changed files describe the same scope.
-   - If checks are too heavy or unavailable, report that explicitly instead of
-     implying they passed.
-7. Report readiness:
-   - `not ready`: scope unclear, docs/version state inconsistent, checks
-     failed or required checks are missing, unrelated dirty files would be
-     mixed in, or generated artifacts are unreviewed.
-   - `commit ready`: intended files are reviewed, documented as needed,
-     versioned as needed, required checks pass, and any skipped optional checks
-     are identified.
-   - `push ready`: intended commits exist locally, branch/upstream are
-     understood, the dirty state is clean or intentionally explained, and no
-     required local validation remains.
+1. **定位仓库**
+   - 用 `git rev-parse --show-toplevel` 找到根目录。不在仓库内时，建议在项目根目录 `git init` 并创建 `CHANGELOG.md`；用户同意后再初始化，然后按首次提交继续。
+   - 查看 `git status --short --branch`、已暂存和未暂存的 diff，以及相关未跟踪文件的内容。
+   - 已有提交时看 `git log --oneline -8`；有上游时看 `git log --oneline '@{upstream}..HEAD'`。
 
-## Commit And Push Rules
+2. **划定范围**：以用户最近的请求和已审过的改动为准。其他脏文件只作参考，单独列出，不混入本次提交。
 
-- Never revert unrelated user changes.
-- Never stage, commit, or push without explicit user confirmation.
-- Stage only reviewed files that belong to the explained change set.
-- Before committing, show the readiness state, files to stage, proposed commit
-  message, checks run, and checks skipped.
-- Tags are never required for readiness. Leave commits untagged, including
-  first commits and version bumps.
-- Before pushing, confirm the branch, destination, outgoing commits, and any
-  remaining dirty files. Push only the intended branch with
-  `git push --no-follow-tags <remote> HEAD:refs/heads/<target-branch>`.
-  This also suppresses automatic tag pushes when `push.followTags` is enabled.
+3. **安全检查**（首次提交必做）
+   - 在候选文件中查找疑似密钥，只报告文件和行号，不复述密钥内容：
+     `grep -nIiE '(api[_-]?key|secret|token|passw(or)?d|PRIVATE KEY|AKIA[0-9A-Z]{16})' <候选文件> | cut -d: -f1,2`
+   - 不应提交：`.env`、密钥或证书文件、大于 10 MB 的文件、数据集和模型权重、带输出的 notebook。确认 `.gitignore` 已覆盖这些文件。
+   - 有命中时，结论为 `not ready`，列出位置，由用户判断是否误报。
 
-## Writing Rules
+4. **变更记录**
+   - 用户可见的行为、接口、工作流、兼容性变化写入 `CHANGELOG.md`；没有这个文件就建议创建。已有格式就沿用，新建时用：
 
-- Write changelog or release bullets about behavior, contracts, workflows, and
-  operational impact, not implementation noise.
-- Prefer focused documentation updates over broad rewrites.
-- Keep debugging notes practical: symptom, cause, fix, and validation.
-- If repository evidence conflicts with helper output or prior assumptions,
-  explain the conflict and make the final judgment from repository evidence.
+     ```markdown
+     ## vX.Y.Z - YYYY-MM-DD
+
+     - 新增：……
+     - 变更：……
+     - 修复：……
+     ```
+
+     最新版本放最上面，每条写行为和影响，不写实现细节。
+   - 命令、配置、目录结构、安装方式有变化时，同步更新相关文档。
+
+5. **版本**
+   - patch：修复、文档、测试、依赖或环境调整。
+   - minor：新的工作流、命令、选项、格式或目录结构。
+   - major：先问用户。
+   - 版本号优先从 `pyproject.toml`、`package.json`、`Cargo.toml` 等文件读取；没有这类文件时，以 `CHANGELOG.md` 最新标题为准。
+
+6. **一致性**：文档、CHANGELOG、版本号、测试和实际改动描述的是同一范围。检查太重或无法运行时，明确说明未运行。
+
+7. **结论**
+   - `not ready`：范围不清、文档或版本不一致、检查失败或缺失、安全检查有命中，或无关文件会混入。
+   - `commit ready`：文件已审过，文档和版本已更新，必要检查已通过，跳过的检查已列出。
+   - `push ready`：提交已在本地，分支和上游清楚，工作区干净或已说明原因。
+
+## 提交与推送
+
+- 只暂存属于本次范围、已审过的文件；不回滚用户的其他改动。
+- 提交前展示：结论、待暂存文件、提交信息、已运行和已跳过的检查，等用户确认。
+- 不打 tag。
+- 推送前确认分支、远端、待推送提交和剩余脏文件，然后用
+  `git push --no-follow-tags -u <remote> HEAD:<branch>`。
+- 禁止 `--force`。推送到默认分支（`main` 或 `master`）前单独确认。
+- 仓库证据与先前假设冲突时，说明冲突，以仓库为准。

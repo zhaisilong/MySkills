@@ -1,41 +1,32 @@
 # MySkills
 
-我的个人技能库，用来维护可复用的工作流程和相关资源。浏览 [技能索引](INDEX.md)，按用途查找技能。
+个人技能库，维护可复用的工作流程。按用途浏览见 [技能索引](INDEX.md)。
 
 ## 克隆与更新
-
-使用有仓库访问权限的 GitHub SSH 密钥克隆仓库。
 
 ```sh
 git clone git@github.com:zhaisilong/MySkills.git
 cd MySkills
+git pull --ff-only   # 以后更新
 ```
 
-以后在 `MySkills` 仓库根目录运行 `git pull --ff-only` 更新源码。
+## 安装技能
 
-## 安装单个技能到 Codex
-
-在 `MySkills` 仓库根目录运行以下命令，以 `change-steward` 为例。
-个人安装使用 `~/.agents/skills/`。只在某个项目使用时，将 `skills_dir` 改为目标项目根目录下的 `.agents/skills` 的绝对路径。
+在仓库根目录运行：
 
 ```sh
-skills_dir="$HOME/.agents/skills"
-skill_name=change-steward
-destination="$skills_dir/$skill_name"
-
-if [ -e "$destination" ] || [ -L "$destination" ]; then
-  printf '技能目录已存在，请先检查安装副本：%s\n' "$destination"
-else
-  mkdir -p "$skills_dir" && cp -R "skills/$skill_name" "$destination"
-fi
+scripts/install.sh change-steward          # 安装单个技能到 ~/.agents/skills
+scripts/install.sh --all                   # 安装全部技能
+scripts/install.sh --dir <项目>/.agents/skills change-steward   # 只给某个项目用
+scripts/install.sh --update --all          # 把旧的复制副本换成软链接
 ```
 
-在 Codex CLI 中输入 `$change-steward` 选用该技能。如果列表暂未出现该技能，重新启动 Codex。安装路径和调用方式见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
+技能以软链接安装，`git pull` 后即生效，无需重装。`--update` 会先显示本地副本与仓库的差异，并把旧副本备份到 `<安装目录>-backup/`，本地改动可从那里找回。
 
-更新已安装的技能时，先更新仓库，再用 `diff -ru "$destination" "skills/$skill_name"` 比较安装副本和源码。确认并保留本地修改后，将旧副本移到技能扫描目录之外，再运行上面的安装命令复制整个目录。
+在 Codex CLI 中输入 `$change-steward` 选用技能；列表里没有时，重启 Codex。安装路径见 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。
 
 ## 维护约定
 
-每个技能位于 `skills/<技能名>/`，包含 `SKILL.md`，目录名与其中的 `name` 一致。技能所需的脚本、参考资料或资源按需放在同一目录内。新增技能或调整用途时，同一提交更新 [技能索引](INDEX.md)。
-
-`change-steward` 迁自 `bio-skills`。可用 `git show 8da3c78:CHANGELOG.md` 查看初版提交中的变更记录。
+- 每个技能位于 `skills/<技能名>/SKILL.md`，目录名与 `name` 一致；所需脚本和资料放在同一目录。
+- 新增技能或调整用途时，在同一提交中更新 [技能索引](INDEX.md) 和 [CHANGELOG](CHANGELOG.md)。
+- CHANGELOG 标题格式为 `## vX.Y.Z - YYYY-MM-DD`，最新版本在最上面。
