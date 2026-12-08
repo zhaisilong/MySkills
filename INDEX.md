@@ -6,4 +6,4 @@
 
 ## 文档
 
-- [doc-steward](skills/doc-steward/SKILL.md)：审阅并重构项目或项目组的文档体系，给出分层与改动顺序，确认后小步修改。
+- [doc-steward](skills/doc-steward/SKILL.md)：审阅并重构项目或项目组的文档体系：诊断问题、合并重复、规范写法，确认后小步修改。
