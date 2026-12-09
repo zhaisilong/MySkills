@@ -51,7 +51,7 @@ module-x/
 ## 规则
 
 - **根目录**放长期有效的说明（README、ARCHITECTURE、NOMENCLATURE）和时间线（CHANGELOG、DECISIONS）；**docs/** 放会变的东西。
-- **历史**靠 Git、CHANGELOG 和 DECISIONS，文档只反映现在。
+- **历史**靠 Git 和 CHANGELOG，文档只反映现在。DECISIONS 暂存还没融入文档的决策，由 doc-steward 定期整理进 ARCHITECTURE 等文档。
 - **docs/plan.md** 用小节表示状态（进行中、阻塞、下一轮、已放弃），完成的条目删除并写进 CHANGELOG。
 - **docs/inbox/** 放背景调查和草稿，进版本库；不为空就提醒作者整理。
 - **tmp/** 随时可删；**trash/** 是待删除区，删除前先移到这里，由作者清空；**works/** 放运行产物和原始实验结果。三者的内容不进版本库。

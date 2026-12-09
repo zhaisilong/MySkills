@@ -10,4 +10,4 @@
 
 ## 文档
 
-- [doc-steward](skills/doc-steward/SKILL.md)：审阅并重构项目或项目组的文档体系：诊断问题、合并重复、统一写作风格，确认后小步修改。
+- [doc-steward](skills/doc-steward/SKILL.md)：整理项目文档：按内容归类、调整文件名和位置、合并重复、统一写作风格，确认方案后执行。

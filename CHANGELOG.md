@@ -2,6 +2,12 @@
 
 格式：`## vX.Y.Z - YYYY-MM-DD`，最新版本在最上面。每条以“新增 / 变更 / 修复 / 移除”开头，写行为和影响，不写实现细节。
 
+## v0.5.0 - 2026-12-09
+
+- 变更：doc-steward 精简，改为按内容整理文档：调整文件名和位置、合并拆分、丢弃不重要或重复的内容，确认方案后先备份到 `tmp/` 再完整执行；默认与 repo-steward 的目录一致。
+- 变更：DECISIONS.md 改为暂存区，决策定下来后由 doc-steward 融入 ARCHITECTURE 等文档并移除。
+- 变更：change-steward 以 minor 或 major 为单位建议提交；只有 patch 级改动时给出 `accumulate` 结论，建议累积后随下一个 minor 一起提交。
+
 ## v0.4.0 - 2026-12-09
 
 - 新增：`repo-steward` 技能，用 `scaffold.sh` 生成协调仓库 main、普通模块或 vendors 模块的扁平骨架，含 NOMENCLATURE、DECISIONS、modules/ 软链接与 tmp/、trash/、works/，不覆盖已有文件。
