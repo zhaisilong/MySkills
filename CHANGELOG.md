@@ -2,6 +2,13 @@
 
 格式：`## vX.Y.Z - YYYY-MM-DD`，最新版本在最上面。每条以“新增 / 变更 / 修复 / 移除”开头，写行为和影响，不写实现细节。
 
+## v0.4.0 - 2026-12-09
+
+- 新增：`repo-steward` 技能，用 `scaffold.sh` 生成协调仓库 main、普通模块或 vendors 模块的扁平骨架，含 NOMENCLATURE、DECISIONS、modules/ 软链接与 tmp/、trash/、works/，不覆盖已有文件。
+- 变更：change-steward 只维护 CHANGELOG 和 DECISIONS：起草决策记录并经确认写入；其他文档的不一致只在报告中列出；不提交 tmp/、trash/、works/、modules/ 的内容，并提醒 inbox 与 trash 待整理。
+- 变更：doc-steward 改用扁平参考布局，新增完整的写作风格建议和句子改写范例；卡片与上游缩为可选简介；实验结论注明出处、重跑后覆盖，只有决策记录保持不改。
+- 变更：仓库公开，采用 MIT 许可证，README 改用 HTTPS 克隆。
+
 ## v0.3.0 - 2026-12-09
 
 - 新增：doc-steward 增加“合并与删除”“写法”两节，以及诊断结论和改写前后的范例。

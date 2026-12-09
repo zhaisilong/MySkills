@@ -1,0 +1,7 @@
+# 临时文件、待删除文件和运行产物不进版本库，只保留目录
+tmp/*
+!tmp/.gitkeep
+trash/*
+!trash/.gitkeep
+works/*
+!works/.gitkeep
