@@ -25,26 +25,26 @@ Tidy a project's docs so file names match their content and the docs read cleanl
 
 ## Common files
 
-The default matches repo-steward's layout. A project may keep a better-suited name; give the reason in the plan.
+This is the default set. A project may keep a better-suited name; give the reason in the plan.
 
 - `README.md`: what it is, how to use it, features and limitations
 - `ARCHITECTURE.md`: how it works, key trade-offs
 - `NOMENCLATURE.md`: terms and naming rules
-- `CHANGELOG.md`: what changed (maintained by change-steward; do not edit here)
+- `CHANGELOG.md`: what changed (leave its entries as they are)
 - `docs/guide.md`: how to get a task done
 - `docs/plan.md`: what is planned and how far it has got
 - `docs/inbox/`: research, notes, drafts, and content that does not fit yet
 
 Leave conventional files such as `LICENSE` and `AGENTS.md`, and tool-generated docs, as they are.
 
-**Decision records**: for decisions in `DECISIONS.md` that have settled, write the conclusion (with a one-line reason if needed) into the key trade-offs in ARCHITECTURE or the relevant doc, then remove the entry. Once all are folded in, the file can go; change-steward recreates it when a new decision comes up.
+**Decision records**: for decisions in `DECISIONS.md` that have settled, write the conclusion (with a one-line reason if needed) into the key trade-offs in ARCHITECTURE or the relevant doc, then remove the entry. Once all are folded in, the file can go.
 
 ## Workflow
 
 1. **Inventory.** List all docs and decide, by content rather than file name, where each part belongs and whether it is worth keeping; one file may split across several destinations.
 2. **Diagnose.** Find what will mislead readers: steps that fail, conflicting statements, numbers without a source, a front page that reads like a dev log, finished items still in the plan.
 3. **Propose, then stop.** List each file's destination (rename, merge, split, move to inbox, delete, keep), the content to drop, and the most important findings; wait for confirmation.
-4. **Execute and verify.** After confirmation, do the whole job: back up first, then rename and move (`git mv` keeps history), then merge and rewrite. Check links and confirm nothing meant to be kept was lost. Leave the commit to change-steward.
+4. **Execute and verify.** After confirmation, do the whole job: back up first, then rename and move (`git mv` keeps history), then merge and rewrite. Check links and confirm nothing meant to be kept was lost. Do not commit.
 
 ## Merging and dropping
 

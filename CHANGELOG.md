@@ -2,6 +2,11 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.2.0 - 2026-12-12
+
+- Added: the `handoff-steward` skill, which saves the current session's handoff as `handoff-<YYYYMMDD-HHMM>.md` in the working directory without overwriting, committing, or editing other files.
+- Changed: skills no longer refer to each other; each one works on its own.
+
 ## v1.1.0 - 2026-12-12
 
 - Added: `agents/personal.md`, the single source of the author's personal AGENTS layer: four short rules that hold in every project.

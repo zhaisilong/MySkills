@@ -7,7 +7,7 @@ description: Scaffold a flat repository layout for a research project - a coordi
 
 Scaffold repositories for a research project. A project has one coordinating `main` repository and several module repositories; each module is a small tool that stands on its own yet works with upstream, downstream, and sibling modules.
 
-Never overwrites existing files, runs `git init`, or commits. Commits belong to change-steward; ongoing doc upkeep belongs to doc-steward.
+Never overwrites existing files, runs `git init`, or commits.
 
 **Language:** the templates are in English. Content filled into them can be in any language; follow the user.
 
@@ -51,19 +51,19 @@ module-x/
   <code and tests>
 ```
 
-Add when needed: a module `NOMENCLATURE.md` (module-specific terms only) and `DECISIONS.md` (created by change-steward at the first decision).
+Add when needed: a module `NOMENCLATURE.md` (module-specific terms only) and `DECISIONS.md` (at the first decision worth recording).
 
 ## Rules
 
 - **Root** holds long-lived descriptions (README, ARCHITECTURE, NOMENCLATURE) and timelines (CHANGELOG, DECISIONS); **docs/** holds what changes often.
-- **History** lives in Git and the CHANGELOG; docs describe the present. DECISIONS holds decisions not yet folded into the docs; doc-steward folds them into ARCHITECTURE and elsewhere.
+- **History** lives in Git and the CHANGELOG; docs describe the present. DECISIONS holds decisions not yet folded into ARCHITECTURE or other docs.
 - **docs/plan.md** uses sections for status (in progress, blocked, next, dropped); finished items are removed and recorded in the CHANGELOG.
 - **docs/inbox/** holds research and drafts and is under version control; a non-empty inbox is a reminder to tidy up.
 - **tmp/** can be wiped at any time; **trash/** is a holding area for deletions, emptied by the author; **works/** holds run outputs and raw results. Their contents stay out of version control.
 - **NOMENCLATURE**: main defines project-wide rules; modules only add to them, never contradict them. This is the one place a module may refer upward.
 - **Links**: main uses `modules/<module>/...`; modules refer to each other by GitHub URL or by name in text, never by relative path, so each module stands alone.
 - **Search**: `modules/` contains symlinks, so use `rg -L` or `grep -R`.
-- **Cards** (optional, not generated): when a module needs a separate description of a model, dataset, protocol, or upstream, add `cards/` with one md per item. Most projects do not need it; see doc-steward.
+- **Cards** (optional, not generated): when a module needs a separate description of a model, dataset, protocol, or upstream, add `cards/` with one md per item. Most projects do not need it.
 
 ## AGENTS layers
 

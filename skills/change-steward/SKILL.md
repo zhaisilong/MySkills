@@ -47,8 +47,8 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
      - Impact: ...
      ```
 
-     Newest first; never edit existing entries. Once a decision settles, doc-steward folds it into the docs and removes it; this skill does not.
-   - When README, the plan, or other docs disagree with the change (a command changed, a plan item is done), list it in the report and leave it to the author or doc-steward.
+     Newest first; never edit existing entries.
+   - When README, the plan, or other docs disagree with the change (a command changed, a plan item is done), list it in the report and leave it to the author.
 
 5. **Version**
    - patch: fixes, docs, tests, dependency or environment tweaks.
