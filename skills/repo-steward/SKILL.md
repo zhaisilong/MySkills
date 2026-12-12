@@ -1,6 +1,6 @@
 ---
 name: repo-steward
-description: Scaffold a flat repository layout for a research project - a coordinating main repository, a regular module, or a vendors module that adapts upstream repositories. Creates README, ARCHITECTURE, CHANGELOG, docs/, and tmp/, trash/, works/ without overwriting existing files. Use when starting a new project or module, initializing a repository, or setting up a project skeleton.
+description: Scaffold a flat repository layout for a research project - a coordinating main repository, a regular module, or a vendors module that adapts upstream repositories. Creates README, ARCHITECTURE, CHANGELOG, docs/, and tmp/, trash/, works/ without overwriting existing files, and writes AGENTS.md from personal, family, and project layers. Use when starting a new project or module, initializing a repository, or setting up a project skeleton.
 ---
 
 # Repo Steward
@@ -25,6 +25,7 @@ Never overwrites existing files, runs `git init`, or commits. Commits belong to 
 2. Run `<this skill's directory>/scripts/scaffold.sh <main|module|vendors> <target> [--name <name>]`.
 3. Fill in the README's purpose with the user. Leave the other files as skeletons until they are needed.
 4. For `main`: register modules in `modules.tsv` and link each one under `modules/`: `ln -s <local module path> modules/<module>`.
+5. AGENTS.md: run `<this skill's directory>/scripts/agents.sh <target> [--family <main>/agents/family.md]`; see [AGENTS layers](#agents-layers).
 
 ## Layout
 
@@ -37,9 +38,11 @@ main/
   DECISIONS.md       why it changed
   modules.tsv        module list: name, repo, role, depends_on, provides
   modules/           symlinks to local module checkouts, not under version control
+  agents/family.md   family layer source for AGENTS.md
   docs/              guide.md, plan.md, inbox/
   tmp/ trash/ works/
 module-x/
+  AGENTS.md          generated layers plus this module's project rules
   README.md          purpose, quick start, entry points, features, known issues
   ARCHITECTURE.md    how this module works
   CHANGELOG.md
@@ -62,8 +65,18 @@ Add when needed: a module `NOMENCLATURE.md` (module-specific terms only) and `DE
 - **Search**: `modules/` contains symlinks, so use `rg -L` or `grep -R`.
 - **Cards** (optional, not generated): when a module needs a separate description of a model, dataset, protocol, or upstream, add `cards/` with one md per item. Most projects do not need it; see doc-steward.
 
+## AGENTS layers
+
+AGENTS.md holds only what an agent cannot read from the code and would get wrong. If deleting a line would not cause a mistake, delete it.
+
+- **personal**: `agents/personal.md` in this skills repository; holds in every project.
+- **family**: `agents/family.md` in a family's `main`; shared contracts.
+- **project**: the `# Project rules` section of the repository's own AGENTS.md.
+
+Put each rule in the narrowest layer where it always holds; a lower layer overrides only by naming the rule. Layers are copied, not linked, because a cloud agent often sees only one repository. Edit a layer at its source, commit, and rerun `agents.sh`; it rewrites the marked blocks only and refuses uncommitted sources or an AGENTS.md without markers.
+
 ## Out of scope
 
-- No AGENTS.md or CLAUDE.md; each agent decides its own.
+- No CLAUDE.md or other agent-specific files; agents that do not read AGENTS.md are pointed at it by their own settings.
 - No language-specific files (pyproject.toml, package.json, and so on).
 - No overwriting; when `.gitignore` exists, print the entries to merge instead.

@@ -2,6 +2,12 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.1.0 - 2026-12-12
+
+- Added: `agents/personal.md`, the single source of the author's personal AGENTS layer: four short rules that hold in every project.
+- Added: repo-steward's `agents.sh` writes AGENTS.md from the personal layer, an optional family layer, and a hand-written project section, refusing uncommitted sources; `main` scaffolds include an `agents/family.md` template.
+- Changed: repo-steward no longer leaves AGENTS.md out of scope; CLAUDE.md and other agent-specific files still are.
+
 ## v1.0.0 - 2026-12-12
 
 - Changed: the whole repository is now developed in English - skills, templates, scripts, and repository docs. Skills reply in the user's language, and the content they write into a project follows that project's language.

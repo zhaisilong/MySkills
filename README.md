@@ -30,6 +30,7 @@ In Codex CLI, type `$change-steward` to pick a skill; restart Codex if it is not
 ## Conventions
 
 - Each skill lives in `skills/<skill>/SKILL.md`, with the directory name matching `name`; scripts and resources it needs sit in the same directory.
+- `agents/personal.md` is the single source of the author's personal AGENTS layer; repo-steward's `agents.sh` copies it into each repository's AGENTS.md. Edit it only here.
 - Everything in this repository is written in English.
 - When adding a skill or changing what one is for, update the [skill index](INDEX.md) and the [changelog](CHANGELOG.md) in the same commit.
 - Changelog headings use `## vX.Y.Z - YYYY-MM-DD`, newest first.
