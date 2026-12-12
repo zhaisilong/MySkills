@@ -1,31 +1,31 @@
 # {{name}}
 
-<!-- 立意与用途：本仓库适配哪些他人维护的上游仓库，为项目中其他模块提供什么。 -->
+<!-- Purpose: which upstream repositories maintained by others this repository adapts, and what it provides to other modules in the project. -->
 
-## 安装
+## Installation
 
 ```sh
 pip install -e .
 ```
 
-<!-- 以可编辑模式安装，改动适配代码后无需重装。写明 Python 版本和上游需要的额外依赖。 -->
+<!-- Editable install, so changes to adapter code need no reinstall. State the Python version and any extra dependencies the upstreams need. -->
 
-## 上游
+## Upstreams
 
-<!-- 每个上游一行：名称、仓库、固定的提交、许可证，以及本仓库适配了它的哪些能力。 -->
+<!-- One line per upstream: name, repository, pinned commit, license, and which of its capabilities this repository adapts. -->
 
-## 命令入口
+## Entry points
 
-<!-- 对外的适配入口，每个一行。 -->
+<!-- Public adapter entry points, one per line. -->
 
 ## Features
 
-<!-- 每个功能一个小节，标题用功能 id；只写做什么、怎么用、固定的限制。进度写在 docs/plan.md。 -->
+<!-- One subsection per feature, titled with its feature id; describe what it does, how to use it, and fixed limitations. Progress belongs in docs/plan.md. -->
 
-## 已知问题
+## Known issues
 
-<!-- 使用者会碰到的限制，包括上游本身的限制。 -->
+<!-- Limitations users will hit, including those of the upstreams themselves. -->
 
-## 文档
+## Docs
 
-[架构](ARCHITECTURE.md) · [指南](docs/guide.md) · [计划](docs/plan.md) · [变更记录](CHANGELOG.md)
+[Architecture](ARCHITECTURE.md) · [Guide](docs/guide.md) · [Plan](docs/plan.md) · [Changelog](CHANGELOG.md)

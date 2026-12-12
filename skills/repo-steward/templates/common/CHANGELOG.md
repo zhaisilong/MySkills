@@ -1,7 +1,7 @@
-# 变更记录
+# Changelog
 
-格式：`## vX.Y.Z - YYYY-MM-DD`，最新版本在最上面。每条以“新增 / 变更 / 修复 / 移除”开头，写行为和影响，不写实现细节。
+Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
 ## v0.1.0 - {{date}}
 
-- 新增：初始化仓库骨架。
+- Added: initial repository skeleton.

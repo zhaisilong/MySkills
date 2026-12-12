@@ -1,13 +1,13 @@
-# 技能索引
+# Skill index
 
-## 项目搭建
+## Project setup
 
-- [repo-steward](skills/repo-steward/SKILL.md)：为科研项目初始化扁平的仓库骨架，支持协调仓库 main、普通模块和适配上游的 vendors 模块。
+- [repo-steward](skills/repo-steward/SKILL.md): scaffold a flat repository layout for a research project: a coordinating main repository, a regular module, or a vendors module that adapts upstreams.
 
-## Git 与仓库维护
+## Git and repository upkeep
 
-- [change-steward](skills/change-steward/SKILL.md)：提交或推送前整理变更、检查密钥、更新 CHANGELOG 和决策记录，判断能否提交；也用于首次提交。
+- [change-steward](skills/change-steward/SKILL.md): prepare changes before a commit or push: check for secrets, update CHANGELOG and DECISIONS, and decide whether it is ready; also for first commits.
 
-## 文档
+## Documentation
 
-- [doc-steward](skills/doc-steward/SKILL.md)：整理项目文档：按内容归类、调整文件名和位置、合并重复、统一写作风格，确认方案后执行。
+- [doc-steward](skills/doc-steward/SKILL.md): tidy a project's docs: classify content, rename and relocate files to match it, merge duplicates, unify the writing style, and execute after the plan is confirmed.

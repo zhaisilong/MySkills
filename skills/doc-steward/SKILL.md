@@ -1,98 +1,101 @@
 ---
 name: doc-steward
-description: 整理项目文档：按内容归类、调整文件名和位置、合并重复、丢弃过时内容、把已定的决策融入文档、统一写作风格，确认方案后先备份再执行。触发词：文档体系、文档太乱、整理文档、文档改名、重复文档、写作风格、扁平化。不用于单页润色或补 API 注释。
+description: Tidy a project's documentation - classify content, rename and relocate files to match it, merge duplicates, drop stale content, fold settled decisions into the docs, and unify the writing style; back up and execute after the plan is confirmed. Use when docs are messy, duplicated, misnamed, or need restructuring or a consistent style. Not for polishing a single page or adding API comments.
 ---
 
 # Doc Steward
 
-整理项目文档，让文件名和内容对得上，读起来干净。不用于单页润色或补 API 注释。
+Tidy a project's docs so file names match their content and the docs read cleanly. Not for polishing a single page or adding API comments.
 
-**硬规则：**
+**Language:** reply in the user's language. Keep each document in the language it is written in unless the user asks otherwise.
 
-1. 用户确认方案前，不改任何文件。
-2. 执行前，先把所有要动的文档备份到 `tmp/docs-backup-<YYYYMMDD>/`（`tmp/` 不进版本库）。
-3. 移动或删除页面前，先修好入链。
+**Hard rules:**
 
-## 核心观点
+1. Change no files before the user confirms the plan.
+2. Before executing, back up every document you will touch to `tmp/docs-backup-<YYYYMMDD>/` (`tmp/` is not under version control).
+3. Fix inbound links before moving or deleting a page.
 
-- **读者照着做能做对**，比每句话都正确更重要。
-- **一页一种用途**，文件名说明这页的用途。
-- **文档只写现在。** 历史交给 Git 和 CHANGELOG。
-- **一个事实只写一处**，其他地方链接过去。
-- **少即是多。** 不重要、过时或重复的内容可以丢弃；能写在一页的不拆，没有内容的文件不建。
+## Principles
 
-## 常用文件
+- **Readers who follow the doc should succeed.** That matters more than every sentence being correct.
+- **One page, one purpose**, and the file name says what that purpose is.
+- **Docs describe the present.** History belongs to Git and the CHANGELOG.
+- **Each fact lives in one place**; everywhere else links to it.
+- **Less is more.** Drop unimportant, stale, or duplicated content; keep one page where one page will do; never create empty files.
 
-默认与 repo-steward 的目录一致。项目有更合适的命名时可以保留，在方案里说明理由。
+## Common files
 
-- `README.md`：是什么、怎么用、有哪些功能和限制
-- `ARCHITECTURE.md`：怎么工作、关键取舍
-- `NOMENCLATURE.md`：术语和命名规则
-- `CHANGELOG.md`：改了什么（由 change-steward 维护，这里不改）
-- `docs/guide.md`：怎么做成一件事
-- `docs/plan.md`：打算做什么、做到哪
-- `docs/inbox/`：调研、笔记、草稿和暂时归不了类的内容
+The default matches repo-steward's layout. A project may keep a better-suited name; give the reason in the plan.
 
-`LICENSE`、`AGENTS.md` 这类约定俗成的文件，以及工具生成的文档，保持原样。
+- `README.md`: what it is, how to use it, features and limitations
+- `ARCHITECTURE.md`: how it works, key trade-offs
+- `NOMENCLATURE.md`: terms and naming rules
+- `CHANGELOG.md`: what changed (maintained by change-steward; do not edit here)
+- `docs/guide.md`: how to get a task done
+- `docs/plan.md`: what is planned and how far it has got
+- `docs/inbox/`: research, notes, drafts, and content that does not fit yet
 
-**决策记录**：`DECISIONS.md` 里已经定下来的决策，把结论（必要时加一句原因）写进 ARCHITECTURE 的关键取舍或相关文档，然后从 DECISIONS 中移除；全部融入后可以删掉这个文件。之后有新决策，change-steward 会重新创建它。
+Leave conventional files such as `LICENSE` and `AGENTS.md`, and tool-generated docs, as they are.
 
-## 流程
+**Decision records**: for decisions in `DECISIONS.md` that have settled, write the conclusion (with a one-line reason if needed) into the key trade-offs in ARCHITECTURE or the relevant doc, then remove the entry. Once all are folded in, the file can go; change-steward recreates it when a new decision comes up.
 
-1. **盘点。** 列出所有文档，按内容（而不是文件名）判断每部分该归到哪里、值不值得保留；一个文件可能要拆到几处。
-2. **诊断。** 找出会让读者走错的问题：照着做会出错、几处说法不一、数字没有出处、首页像开发日志、计划里留着已完成的条目。
-3. **出方案，然后停下。** 列出每个文件的去处（改名、合并、拆分、移入 inbox、删除、保留），准备丢弃的内容，以及最重要的几条诊断，等用户确认。
-4. **执行并验证。** 确认后完整执行：先备份，再改名和移动（用 `git mv` 保留历史），最后合并和改写。检查链接，对照方案确认没有漏掉要保留的内容。提交交给 change-steward。
+## Workflow
 
-## 合并与丢弃
+1. **Inventory.** List all docs and decide, by content rather than file name, where each part belongs and whether it is worth keeping; one file may split across several destinations.
+2. **Diagnose.** Find what will mislead readers: steps that fail, conflicting statements, numbers without a source, a front page that reads like a dev log, finished items still in the plan.
+3. **Propose, then stop.** List each file's destination (rename, merge, split, move to inbox, delete, keep), the content to drop, and the most important findings; wait for confirmation.
+4. **Execute and verify.** After confirmation, do the whole job: back up first, then rename and move (`git mv` keeps history), then merge and rewrite. Check links and confirm nothing meant to be kept was lost. Leave the commit to change-steward.
 
-- 两页回答同一个问题，就合并；只是都提到同一个事实，就让事实只留在一处，其他地方改成链接。
-- 过时、重复、对读者没有用的内容直接丢弃，在方案里列出即可；备份和 Git 历史里都还能找到。
-- 删除文件前先查入链：`grep -rn '文件名' --include='*.md' .`
+## Merging and dropping
 
-## 写作风格
+- Two pages answering the same question: merge them. Two pages mentioning the same fact: keep the fact in one place and link from the other.
+- Drop stale, duplicated, or useless content and list it in the plan; the backup and Git history keep it.
+- Before deleting a file, find its inbound links: `grep -rn '<file name>' --include='*.md' .`
 
-项目已有风格指南时，以它为准。
+## Writing style
 
-- **开门见山**：每页开头说清给谁看、读完能做什么；先结论，后细节。
-- **一句一个意思**：主语明确，多用主动句，长句拆短。
-- **步骤用祈使句**：写明前提和预期结果，警告放在动作前面。
-- **写具体的**：命令、路径、数值。少用“进行、实现、相关、适当”这类空话，不用宣传腔。
-- **术语一致**：一个概念只用一个词，以 NOMENCLATURE 为准。
-- **不用相对时间**：“最近、目前”换成日期或版本；数字写明出处。
-- **格式克制**：列表只用于并列内容，表格只用于比较；加粗一段至多一处。
-- **只写结论**：“我们试过……后来改成……”这类过程，只保留结论和一句原因。
+A project's own style guide takes precedence.
 
-## 方案与报告
+- **Lead with the point**: open each page by saying who it is for and what they can do after reading; conclusion first, details after.
+- **One idea per sentence**: clear subject, active voice, short sentences.
+- **Imperative steps**: state prerequisites and the expected result; put warnings before the action.
+- **Be concrete**: commands, paths, numbers. Avoid filler verbs and vague words, and avoid marketing language.
+- **Consistent terms**: one word per concept, as defined in NOMENCLATURE.
+- **No relative time**: replace "recently" or "currently" with a date or version; give the source of every number.
+- **Restrained formatting**: lists for parallel items, tables for comparisons, at most one bold phrase per paragraph.
+- **Conclusions only**: reduce "we tried X, then switched to Y" to the conclusion plus a one-line reason.
+- **Follow the document's language conventions**: for example, in CJK text use full-width punctuation and be consistent about spacing between CJK and Latin characters.
 
-- 开头两三句总判断。
-- 文件去处用一张表列出：原文件、内容、动作、去处；丢弃的内容单列。
-- 每条诊断写清位置、读者照原文做会怎样、建议，并区分已验证和推断。
-- 只留最重要的几条；有取舍的地方给出选项和推荐。
+## Plan and report
 
-## 其他
+- Open with a two- or three-sentence overall judgment.
+- One table of destinations: original file, content, action, destination; list dropped content separately.
+- For each finding give the location, what happens if a reader follows the current text, and the fix; separate verified findings from inferences.
+- Keep only the most important findings; where there is a trade-off, give options and a recommendation.
 
-- `tmp/`、`trash/`、`works/` 不是文档。原始实验结果留在 `works/`，只有关键结论写进文档，重跑后覆盖。
-- 模块之间只链接对方公开的说明；协调仓库用 `modules/<模块名>/...` 链接模块。
-- 模型、数据集或上游需要单独说明时，可以建 `cards/`。大多数项目用不到。
+## Other
 
-## 常见陷阱
+- `tmp/`, `trash/`, and `works/` are not docs. Raw results stay in `works/`; only key conclusions go into the docs, overwritten when rerun.
+- Modules link only to each other's public docs; the main repository links to modules through `modules/<module>/...`.
+- When a model, dataset, or upstream needs its own description, a `cards/` folder can hold it. Most projects do not need one.
 
-- 只出诊断、不动结构，问题还在。
-- 舍不得删，整理完文档反而更长。
-- 改名、合并、改写混在一个提交里，难以审查和回退。
-- 为了凑齐文件建出一堆空文件。
+## Common mistakes
 
-## 范例
+- Diagnosing without restructuring, so the problems remain.
+- Refusing to delete, so the docs end up longer than before.
+- Mixing renames, merges, and rewrites in one commit, which makes review and rollback hard.
+- Creating empty files just to complete the set.
 
-**诊断：**
+## Examples
 
-> **首页的成功率无法追溯**（会走错）。`README.md` 写“成功率 87%”，没写出处；`docs/guide.md` 的示例输出是 81%（提交 a1b2c3、数据 v3）。读者会把 87% 当作当前结果。建议：首页注明出处，或只链接到写有该数字的地方。
+**A finding:**
 
-**句子改写：**
+> **The success rate on the front page cannot be traced** (misleads). `README.md` says "87% success rate" with no source; the sample output in `docs/guide.md` shows 81% (commit a1b2c3, data v3). Readers will quote 87% as the current result. Fix: add the source to the front page, or link to the one place that states the number.
 
-| 改写前 | 改写后 |
+**Sentence rewrites:**
+
+| Before | After |
 | --- | --- |
-| 本模块通过进行相关处理，实现了对数据的高效加载。 | 本模块用 polars 读取数据，10 万行的 CSV 约 2 秒读完。 |
-| 配置文件会被脚本自动读取，需要注意路径问题。 | 运行前把配置放在 `configs/local.yaml`，脚本只读这个路径。 |
-| 最近新增了强大的批量打分功能。 | v0.3.0 新增批量打分，单次最多 1 万个分子。 |
+| The module leverages a robust pipeline to facilitate efficient data loading. | The module reads data with polars; a 100,000-row CSV loads in about 2 s. |
+| The config file is automatically read by the script, so care should be taken with paths. | Put the config at `configs/local.yaml` before running; the script reads only that path. |
+| A powerful new batch-scoring feature was recently added. | v0.3.0 adds batch scoring, up to 10,000 molecules per run. |

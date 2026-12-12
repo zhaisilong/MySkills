@@ -1,32 +1,38 @@
-# 变更记录
+# Changelog
 
-格式：`## vX.Y.Z - YYYY-MM-DD`，最新版本在最上面。每条以“新增 / 变更 / 修复 / 移除”开头，写行为和影响，不写实现细节。
+Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
+
+## v1.0.0 - 2026-12-12
+
+- Changed: the whole repository is now developed in English - skills, templates, scripts, and repository docs. Skills reply in the user's language, and the content they write into a project follows that project's language.
+- Changed: doc-steward's writing style is language-neutral, with a note to follow each document's own language conventions; the rewrite examples are in English.
+- Changed: the changelog history below was translated into English.
 
 ## v0.5.0 - 2026-12-09
 
-- 变更：doc-steward 精简，改为按内容整理文档：调整文件名和位置、合并拆分、丢弃不重要或重复的内容，确认方案后先备份到 `tmp/` 再完整执行；默认与 repo-steward 的目录一致。
-- 变更：DECISIONS.md 改为暂存区，决策定下来后由 doc-steward 融入 ARCHITECTURE 等文档并移除。
-- 变更：change-steward 以 minor 或 major 为单位建议提交；只有 patch 级改动时给出 `accumulate` 结论，建议累积后随下一个 minor 一起提交。
+- Changed: doc-steward was trimmed to tidying docs by content: renaming and relocating files, merging and splitting, and dropping unimportant or duplicated content, backing up to `tmp/` before executing a confirmed plan; its defaults match repo-steward's layout.
+- Changed: DECISIONS.md became a holding area; once a decision settles, doc-steward folds it into ARCHITECTURE or other docs and removes it.
+- Changed: change-steward suggests committing in minor or major units; with patch-level changes only, it returns `accumulate` and suggests shipping them with the next minor.
 
 ## v0.4.0 - 2026-12-09
 
-- 新增：`repo-steward` 技能，用 `scaffold.sh` 生成协调仓库 main、普通模块或 vendors 模块的扁平骨架，含 NOMENCLATURE、DECISIONS、modules/ 软链接与 tmp/、trash/、works/，不覆盖已有文件。
-- 变更：change-steward 只维护 CHANGELOG 和 DECISIONS：起草决策记录并经确认写入；其他文档的不一致只在报告中列出；不提交 tmp/、trash/、works/、modules/ 的内容，并提醒 inbox 与 trash 待整理。
-- 变更：doc-steward 改用扁平参考布局，新增完整的写作风格建议和句子改写范例；卡片与上游缩为可选简介；实验结论注明出处、重跑后覆盖，只有决策记录保持不改。
-- 变更：仓库公开，采用 MIT 许可证，README 改用 HTTPS 克隆。
+- Added: the `repo-steward` skill, whose `scaffold.sh` generates a flat skeleton for a coordinating main repository, a regular module, or a vendors module, including NOMENCLATURE, DECISIONS, `modules/` symlinks, and `tmp/`, `trash/`, `works/`, without overwriting existing files.
+- Changed: change-steward maintains only CHANGELOG and DECISIONS, drafting decision entries for confirmation; other doc mismatches are only reported. It keeps `tmp/`, `trash/`, `works/`, and `modules/` contents out of commits and reminds the user about a non-empty inbox or trash.
+- Changed: doc-steward adopted the flat reference layout and added writing-style guidance with rewrite examples; cards and upstreams shrank to an optional overview; experiment conclusions carry their source and are overwritten when rerun.
+- Changed: the repository went public under the MIT license, and the README switched to an HTTPS clone URL.
 
 ## v0.3.0 - 2026-12-09
 
-- 新增：doc-steward 增加“合并与删除”“写法”两节，以及诊断结论和改写前后的范例。
-- 变更：doc-steward 单列三条硬规则（确认前不改、记录不删、先修入链）；审阅报告按“结论、证据、后果、建议”论述并区分验证程度；实验结果页须写数据、模型版本、随机种子和指标定义。
+- Added: doc-steward sections on merging and deleting and on writing, with a sample finding and before/after rewrites.
+- Changed: doc-steward listed three hard rules (no edits before confirmation, keep records, fix inbound links first); its report states conclusion, evidence, impact, and fix, and separates verified findings from inferences; experiment result pages must give data and model versions, random seeds, and metric definitions.
 
 ## v0.2.0 - 2026-12-08
 
-- 新增：`doc-steward` 技能，审阅并重构项目文档体系，先出报告和改动顺序，确认后再小步修改。
+- Added: the `doc-steward` skill, which reviews and restructures a project's docs, proposing a report and order of changes before making small, confirmed edits.
 
 ## v0.1.0 - 2026-12-08
 
-- 新增：`scripts/install.sh`，以软链接安装技能；`--update` 将旧的复制副本备份后改为软链接。
-- 新增：change-steward 提交前检查密钥和大文件，首次提交必做。
-- 变更：change-steward 改为中文并精简；推送时设置上游，禁止强制推送，推送默认分支前须确认。
-- 变更：开始在本仓库维护 `CHANGELOG.md`。
+- Added: `scripts/install.sh`, which installs skills as symlinks; `--update` backs up old copies and replaces them with symlinks.
+- Added: change-steward checks for secrets and large files before committing, always on a first commit.
+- Changed: change-steward was rewritten in Chinese and trimmed; pushes set an upstream, force pushes are forbidden, and pushing to the default branch needs confirmation.
+- Changed: this repository started keeping a `CHANGELOG.md`.

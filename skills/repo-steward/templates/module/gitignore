@@ -1,4 +1,4 @@
-# 临时文件、待删除文件和运行产物不进版本库，只保留目录
+# Temporary files, files awaiting deletion, and run outputs stay out of version control; only the folders are kept
 tmp/*
 !tmp/.gitkeep
 trash/*

@@ -1,19 +1,19 @@
-# {{name}} 架构
+# {{name}} architecture
 
-<!-- 讲这个工具怎么工作。立意写在 README，这里不重复。 -->
+<!-- How this tool works. The purpose is in the README and is not repeated here. -->
 
-## 结构
+## Structure
 
-<!-- 主要组成部分和各自职责。 -->
+<!-- Main components and what each is responsible for. -->
 
-## 数据流
+## Data flow
 
-<!-- 输入从哪来，经过哪些步骤，输出到哪里。 -->
+<!-- Where input comes from, which steps it goes through, where output goes. -->
 
-## 接口
+## Interfaces
 
-<!-- 对上下游和平级模块提供或依赖的格式与命令。引用其他模块用 GitHub 网址或文字引用，不用相对路径。 -->
+<!-- Formats and commands provided to or required from other modules. Refer to other modules by GitHub URL or by name in text, never by relative path. -->
 
-## 关键取舍
+## Key trade-offs
 
-<!-- 只写结论，原因链到 DECISIONS.md 的对应条目。 -->
+<!-- Conclusions only; link the reasons to DECISIONS.md entries. -->

@@ -1,19 +1,19 @@
-# {{name}} 架构
+# {{name}} architecture
 
-<!-- 只讲模块之间的事。某个模块内部怎么工作，写在那个模块自己的 ARCHITECTURE.md。 -->
+<!-- Covers only what happens between modules. How a module works inside belongs in that module's own ARCHITECTURE.md. -->
 
-## 模块关系
+## Module relationships
 
-<!-- 哪些模块是上游、下游、平级；依赖方向只能单向。可配一张简图。 -->
+<!-- Which modules are upstream, downstream, or siblings; dependencies point one way only. A small diagram helps. -->
 
-## 数据流
+## Data flow
 
-<!-- 一次完整流程中，数据依次经过哪些模块，每一步的输入输出格式。 -->
+<!-- The modules data passes through in a full run, with the input and output format of each step. -->
 
-## 共享协议
+## Shared protocols
 
-<!-- 模块之间约定的格式和命令。由提供方模块在自己的文档里定义，这里只链接；没有单一归属的共享格式写在这里。 -->
+<!-- Formats and commands modules agree on. The providing module defines them in its own docs and this page links there; shared formats with no single owner are described here. -->
 
-## 关键取舍
+## Key trade-offs
 
-<!-- 只写结论，原因链到 DECISIONS.md 的对应条目。 -->
+<!-- Conclusions only; link the reasons to DECISIONS.md entries. -->

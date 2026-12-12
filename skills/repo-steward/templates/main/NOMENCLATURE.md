@@ -1,40 +1,40 @@
-# 命名法
+# Nomenclature
 
-全项目通用的术语和标识符规则。模块的 NOMENCLATURE.md 只补充本模块特有的内容，不与这里冲突。新名字按规则登记；规则出现之前已有的名字保留，不强制改名。
+Project-wide terms and identifier rules. A module's NOMENCLATURE.md only adds module-specific entries and never contradicts this file. New names follow these rules; names that predate a rule are kept and need not be renamed.
 
-## 术语
+## Terms
 
-一个概念只用一个词。
+One word per concept.
 
-| 术语 | 定义 | 允许的别名 |
+| Term | Definition | Allowed aliases |
 | --- | --- | --- |
-| 模块 | 一个独立的 Git 仓库，提供一个小工具，可与上下游和平级模块交互 | 无 |
-| vendors 模块 | 适配他人维护的上游仓库的模块，命名为 `<项目>_vendors` | 无 |
-| 上游 | 他人维护、由 vendors 模块适配的仓库 | 无 |
+| module | A self-contained Git repository providing one tool that can work with upstream, downstream, and sibling modules | none |
+| vendors module | A module that adapts upstream repositories maintained by others, named `<project>_vendors` | none |
+| upstream | A repository maintained by others and adapted by a vendors module | none |
 
-## 标识符
+## Identifiers
 
-<!-- 每类标识符一节：格式、解析方法、正例、反例、在哪些地方使用、校验代码的位置。下面是示例，按项目修改或删除。 -->
+<!-- One section per kind of identifier: format, parsing, valid and invalid examples, where it is used, and where the validation code lives. The section below is an example; adapt or delete it. -->
 
-### 示例：正式模型名
+### Example: canonical model names
 
-新增模型按 `<family>_<version>[_<variant>]` 登记：
+New models are registered as `<family>_<version>[_<variant>]`:
 
-- 家族名：首字符为小写字母，可用下划线分词，各词由小写字母和数字组成，且不能是 `v` 加数字的形式。
-- 世代：`v` 加十进制数字，不带前导零，如 `v0`、`v1`、`v12`。
-- 变体（可选）：单个以小写字母开头的字母数字词，不能是 `v` 加数字的形式。
+- Family: starts with a lowercase letter; words separated by underscores, each made of lowercase letters and digits, and none of the form `v` plus digits.
+- Version: `v` followed by a decimal number without leading zeros, such as `v0`, `v1`, `v12`.
+- Variant (optional): a single alphanumeric word starting with a lowercase letter, not of the form `v` plus digits.
 
-从右端解析：末段是世代时没有变体；否则末段是变体，前一段必须是世代。世代左侧的全部内容是家族名。
+Parse from the right: if the last segment is a version, there is no variant; otherwise the last segment is the variant and the one before it must be the version. Everything left of the version is the family.
 
-- 正例：`protein_mpnn_v1` 分为 `protein_mpnn` 和 `v1`；`protenix_v1_mini` 分为 `protenix`、`v1`、`mini`。
-- 反例：`protenix_v1_extra_fast`（变体多段）、`foo_v01`（前导零）、`esm_v2_v1`（家族名中有世代形式的词）。
+- Valid: `protein_mpnn_v1` is `protein_mpnn` + `v1`; `protenix_v1_mini` is `protenix` + `v1` + `mini`.
+- Invalid: `protenix_v1_extra_fast` (multi-word variant), `foo_v01` (leading zero), `esm_v2_v1` (a version-like word in the family).
 
-同一正式名用于计划中的模型 id、适配器入口和结果目录。来源与权重绑定见 vendors 模块的 ARCHITECTURE.md。
+The same canonical name is used for the model id in plans, the adapter entry point, and the results directory. Source and weight bindings are described in the vendors module's ARCHITECTURE.md.
 
-参考正则：
+Reference regex:
 
 ```text
 ^(?!v[0-9]+_)[a-z][a-z0-9]*(?:_(?!v[0-9]+_)[a-z0-9]+)*_v(?:0|[1-9][0-9]*)(?:_(?!v[0-9]+$)[a-z][a-z0-9]*)?$
 ```
 
-校验函数：<!-- 写明代码位置；以代码为准，本节只做说明。 -->
+Validation function: <!-- Point to the code; the code is authoritative and this section only explains it. -->

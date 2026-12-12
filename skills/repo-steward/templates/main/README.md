@@ -1,25 +1,25 @@
 # {{name}}
 
-<!-- 项目立意：要解决什么科研问题，整体怎么分工。 -->
+<!-- Purpose: the research problem this project addresses and how the work is divided. -->
 
-## 模块
+## Modules
 
-模块清单见 [modules.tsv](modules.tsv)。<!-- 可用一两句话说明模块之间如何配合，细节写在 ARCHITECTURE.md。 -->
+See [modules.tsv](modules.tsv) for the module list. <!-- One or two sentences on how the modules work together; details go in ARCHITECTURE.md. -->
 
-## 从哪开始
+## Where to start
 
-<!-- 新人的第一步：看哪份指南，跑哪个流程。 -->
+<!-- A newcomer's first step: which guide to read, which pipeline to run. -->
 
-## 本地布局
+## Local layout
 
-每个模块是独立的仓库。在 `modules/` 下为每个模块建一个软链接，本仓库的文档统一用 `modules/<模块名>/...` 引用模块：
+Each module is its own repository. Create one symlink per module under `modules/`; docs in this repository refer to modules as `modules/<module>/...`:
 
 ```sh
-ln -s /path/to/<模块仓库> modules/<模块名>
+ln -s /path/to/<module repo> modules/<module>
 ```
 
-`modules/` 里的软链接不进版本库，每人按自己的路径建立。全局搜索时要跟随软链接：用 `rg -L`，或 `grep -R`。
+The symlinks under `modules/` are not under version control; everyone creates them for their own paths. Searches must follow symlinks: use `rg -L` or `grep -R`.
 
-## 文档
+## Docs
 
-[架构](ARCHITECTURE.md) · [命名法](NOMENCLATURE.md) · [指南](docs/guide.md) · [计划](docs/plan.md) · [变更记录](CHANGELOG.md) · [决策记录](DECISIONS.md)
+[Architecture](ARCHITECTURE.md) · [Nomenclature](NOMENCLATURE.md) · [Guide](docs/guide.md) · [Plan](docs/plan.md) · [Changelog](CHANGELOG.md) · [Decisions](DECISIONS.md)

@@ -1,19 +1,19 @@
-# 计划
+# Plan
 
 <!--
-状态用小节表示：条目在小节之间移动，就是状态变了。每条以功能 id 开头，例如：
-- batch-score 批量打分：3/5（解析、打分、并行已完成；缓存未做）
-完成的条目从这里删除，写进 CHANGELOG.md。
+Sections are the status: moving an item between sections changes its status. Start each item with its feature id, for example:
+- batch-score: 3/5 (parsing, scoring, parallel done; caching not started)
+Remove finished items from here and record them in CHANGELOG.md.
 -->
 
-## 进行中
+## In progress
 
-## 阻塞
+## Blocked
 
-<!-- 写明原因、在等什么、从哪天开始。 -->
+<!-- Give the reason, what it is waiting for, and since when. -->
 
-## 下一轮
+## Next
 
-## 已放弃
+## Dropped
 
-<!-- 写明原因，或链到 DECISIONS.md 的对应条目。 -->
+<!-- Give the reason, or link to the DECISIONS.md entry. -->

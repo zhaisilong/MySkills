@@ -1,12 +1,12 @@
-# 决策记录
+# Decisions
 
-记录为什么这么改，最新的在最上面。通常由 change-steward 在提交时起草，作者确认。决策定下来以后，doc-steward 会把结论融入 ARCHITECTURE 等文档，并从这里移除。
+Why things changed, newest first. Usually drafted by change-steward at commit time and confirmed by the author. Once a decision settles, doc-steward folds its conclusion into ARCHITECTURE or other docs and removes it from here.
 
 <!--
-## YYYY-MM-DD 标题
+## YYYY-MM-DD Title
 
-- 背景：
-- 选择：
-- 放弃：
-- 影响：
+- Context:
+- Decision:
+- Rejected:
+- Impact:
 -->

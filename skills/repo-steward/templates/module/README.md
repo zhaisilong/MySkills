@@ -1,23 +1,23 @@
 # {{name}}
 
-<!-- 立意与用途：一两句话说清这个工具解决什么问题、给谁用。 -->
+<!-- Purpose: one or two sentences on what problem this tool solves and for whom. -->
 
-## 快速使用
+## Quick start
 
-<!-- 前提、最短的一条命令、应看到什么。 -->
+<!-- Prerequisites, the shortest command, and what you should see. -->
 
-## 命令入口
+## Entry points
 
-<!-- 对外的命令或函数入口，每个一行。 -->
+<!-- Public commands or functions, one per line. -->
 
 ## Features
 
-<!-- 每个功能一个小节，标题用功能 id，例如 `### batch-score`。只写做什么、怎么用、固定的限制；进度写在 docs/plan.md。 -->
+<!-- One subsection per feature, titled with its feature id, for example `### batch-score`. Describe what it does, how to use it, and fixed limitations; progress belongs in docs/plan.md. -->
 
-## 已知问题
+## Known issues
 
-<!-- 使用者会碰到的限制；临时阻塞见 docs/plan.md。 -->
+<!-- Limitations users will hit; temporary blockers are in docs/plan.md. -->
 
-## 文档
+## Docs
 
-[架构](ARCHITECTURE.md) · [指南](docs/guide.md) · [计划](docs/plan.md) · [变更记录](CHANGELOG.md)
+[Architecture](ARCHITECTURE.md) · [Guide](docs/guide.md) · [Plan](docs/plan.md) · [Changelog](CHANGELOG.md)

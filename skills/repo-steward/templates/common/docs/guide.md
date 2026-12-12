@@ -1,3 +1,3 @@
-# {{name}} 使用指南
+# {{name}} guide
 
-<!-- 给使用者看：完成一件事的步骤，按“前提 → 步骤 → 应看到什么”来写。一个文件起步，内容多了再拆。 -->
+<!-- For users: how to get a task done, written as prerequisites -> steps -> expected result. Start with one file; split it when it grows. -->

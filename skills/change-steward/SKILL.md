@@ -1,75 +1,77 @@
 ---
 name: change-steward
-description: 提交或推送前整理 Git 变更：划定范围、检查密钥与大文件、更新 CHANGELOG 和 DECISIONS，判断能否提交或推送；也用于新项目首次提交。触发词：提交、推送、整理变更、commit、push。
+description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG and DECISIONS, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, wrap up changes, or asks whether something is ready to commit.
 ---
 
 # Change Steward
 
-实现完成后整理变更，判断能否提交或推送。不作为 Git hook 使用。未经用户明确确认，不暂存、不提交、不推送、不回滚。
+Prepare finished work for a commit or push and decide whether it is ready. Not a Git hook. Never stage, commit, push, or revert without the user's explicit confirmation.
 
-## 流程
+**Language:** reply in the user's language. Write CHANGELOG and DECISIONS entries in the language the project already uses; in a new project, use the user's language.
 
-1. **定位仓库**
-   - 用 `git rev-parse --show-toplevel` 找到根目录。不在仓库内时，建议在项目根目录 `git init` 并创建 `CHANGELOG.md`；用户同意后再初始化，然后按首次提交继续。
-   - 查看 `git status --short --branch`、已暂存和未暂存的 diff，以及相关未跟踪文件的内容。
-   - 已有提交时看 `git log --oneline -8`；有上游时看 `git log --oneline '@{upstream}..HEAD'`。
+## Workflow
 
-2. **划定范围**：以用户最近的请求和已审过的改动为准。其他脏文件只作参考，单独列出，不混入本次提交。
+1. **Locate the repository**
+   - Find the root with `git rev-parse --show-toplevel`. Outside a repository, suggest `git init` at the project root plus a `CHANGELOG.md`; initialize only after the user agrees, then continue as a first commit.
+   - Review `git status --short --branch`, the staged and unstaged diffs, and the contents of relevant untracked files.
+   - With existing commits, check `git log --oneline -8`; with an upstream, check `git log --oneline '@{upstream}..HEAD'`.
 
-3. **安全检查**（首次提交必做）
-   - 在候选文件中查找疑似密钥，只报告文件和行号，不复述密钥内容：
-     `grep -nIiE '(api[_-]?key|secret|token|passw(or)?d|PRIVATE KEY|AKIA[0-9A-Z]{16})' <候选文件> | cut -d: -f1,2`
-   - 不应提交：`.env`、密钥或证书文件、大于 10 MB 的文件、数据集和模型权重、带输出的 notebook，以及 `tmp/`、`trash/`、`works/`、`modules/` 的内容（只保留 `.gitkeep`）。确认 `.gitignore` 已覆盖这些文件。
-   - 有命中时，结论为 `not ready`，列出位置，由用户判断是否误报。
+2. **Scope**: the user's latest request and the changes already reviewed define the scope. List other dirty files separately and keep them out of this commit.
 
-4. **变更记录与决策**：本技能只维护 `CHANGELOG.md` 和 `DECISIONS.md`，不修改其他文档。
-   - 用户可见的行为、接口、工作流、兼容性变化写入 `CHANGELOG.md`；没有这个文件就建议创建。已有格式就沿用，新建时用：
+3. **Safety check** (always on a first commit)
+   - Search candidate files for likely secrets, reporting only file and line, never the value:
+     `grep -nIiE '(api[_-]?key|secret|token|passw(or)?d|PRIVATE KEY|AKIA[0-9A-Z]{16})' <candidate files> | cut -d: -f1,2`
+   - Never commit: `.env`, key or certificate files, files over 10 MB, datasets and model weights, notebooks with outputs, or the contents of `tmp/`, `trash/`, `works/`, `modules/` (keep only `.gitkeep`). Confirm `.gitignore` covers them.
+   - Any hit makes the verdict `not ready`; list the locations and let the user judge false positives.
+
+4. **CHANGELOG and decisions**: this skill maintains only `CHANGELOG.md` and `DECISIONS.md` and edits no other docs.
+   - Record user-visible changes in behavior, interfaces, workflows, or compatibility in `CHANGELOG.md`; suggest creating it if missing. Keep the existing format; for a new file use:
 
      ```markdown
      ## vX.Y.Z - YYYY-MM-DD
 
-     - 新增：……
-     - 变更：……
-     - 修复：……
+     - Added: ...
+     - Changed: ...
+     - Fixed: ...
      ```
 
-     最新版本放最上面，每条写行为和影响，不写实现细节。
-   - 本次改动包含决策时（舍弃或弃用功能、在几个方案中选了一个、改了接口或命名规则），根据对话起草一条决策，经用户确认后写进根目录的 `DECISIONS.md`（没有就创建），和代码放在同一个提交里：
+     Newest version first. Describe behavior and impact, not implementation details.
+   - When the change contains a decision (dropping or deprecating a feature, choosing between options, changing an interface or naming rule), draft an entry from the conversation, and after the user confirms, add it to `DECISIONS.md` at the root (create it if missing) in the same commit as the code:
 
      ```markdown
-     ## YYYY-MM-DD 标题
+     ## YYYY-MM-DD Title
 
-     - 背景：……
-     - 选择：……
-     - 放弃：……
-     - 影响：……
+     - Context: ...
+     - Decision: ...
+     - Rejected: ...
+     - Impact: ...
      ```
 
-     最新的放最上面；已有条目不改。决策定下来以后，由 doc-steward 融入文档并移除，本技能不做这件事。
-   - README、plan 等其他文档与本次改动不一致时（例如命令改了、计划里的条目已完成），只在报告中列出，交给作者或 doc-steward 处理。
+     Newest first; never edit existing entries. Once a decision settles, doc-steward folds it into the docs and removes it; this skill does not.
+   - When README, the plan, or other docs disagree with the change (a command changed, a plan item is done), list it in the report and leave it to the author or doc-steward.
 
-5. **版本**
-   - patch：修复、文档、测试、依赖或环境调整。
-   - minor：新的工作流、命令、选项、格式或目录结构。
-   - major：先问用户。
-   - 版本号优先从 `pyproject.toml`、`package.json`、`Cargo.toml` 等文件读取；没有这类文件时，以 `CHANGELOG.md` 最新标题为准。
-   - **提交节奏**：以 minor 或 major 为单位提交。只有 patch 级改动时，默认建议先累积，不单独提交；累积的修复随下一个 minor 一起提交，写进同一个版本条目。以下情况才建议单独提交 patch：用户明确要求；修复的问题正在影响他人使用；要切换任务、分支或机器；未提交的改动已经多到难以审查。
+5. **Version**
+   - patch: fixes, docs, tests, dependency or environment tweaks.
+   - minor: new workflows, commands, options, formats, or directory layouts.
+   - major: ask the user first.
+   - Read the version from `pyproject.toml`, `package.json`, `Cargo.toml`, or similar; without one, the latest `CHANGELOG.md` heading is the version.
+   - **Commit cadence**: commit in minor or major units. When the change is patch-level only, suggest accumulating instead of committing; accumulated fixes go out with the next minor under one version entry. Suggest a standalone patch commit only when the user asks, the bug is affecting others, the user is switching task, branch, or machine, or the uncommitted diff is getting too large to review.
 
-6. **一致性**：CHANGELOG、DECISIONS、版本号、测试和实际改动描述的是同一范围。检查太重或无法运行时，明确说明未运行。
+6. **Consistency**: CHANGELOG, DECISIONS, version, tests, and the actual diff describe the same scope. When a check is too heavy or cannot run, say it was not run.
 
-7. **结论**
-   - `accumulate`：改动本身没问题，但只有 patch 级改动，按提交节奏建议继续累积；说明已累积了哪些修复，以及到什么时候提交。
-   - `not ready`：范围不清、CHANGELOG 或版本不一致、检查失败或缺失、安全检查有命中，或无关文件会混入。
-   - `commit ready`：文件已审过，CHANGELOG、DECISIONS 和版本已按需更新，必要检查已通过，跳过的检查已列出；其他文档的不一致已在报告中列出。
-   - `push ready`：提交已在本地，分支和上游清楚，工作区干净或已说明原因。
-   - 报告末尾顺带提醒：`docs/inbox/` 或 `trash/` 不为空时，写明各有几个文件待整理。
+7. **Verdict**
+   - `accumulate`: the change is fine but patch-level only; suggest accumulating, list what has accumulated, and say when to commit.
+   - `not ready`: unclear scope, inconsistent CHANGELOG or version, failing or missing checks, a safety hit, or unrelated files mixed in.
+   - `commit ready`: files reviewed, CHANGELOG, DECISIONS, and version updated as needed, required checks passed, skipped checks listed, other doc mismatches reported.
+   - `push ready`: commits are local, branch and upstream are clear, the working tree is clean or the reason is stated.
+   - End the report with a reminder when `docs/inbox/` or `trash/` is not empty, saying how many files each holds.
 
-## 提交与推送
+## Commit and push
 
-- 只暂存属于本次范围、已审过的文件；不回滚用户的其他改动。
-- 提交前展示：结论、待暂存文件、提交信息、已运行和已跳过的检查，等用户确认。
-- 不打 tag。
-- 推送前确认分支、远端、待推送提交和剩余脏文件，然后用
-  `git push --no-follow-tags -u <remote> HEAD:<branch>`。
-- 禁止 `--force`。推送到默认分支（`main` 或 `master`）前单独确认。
-- 仓库证据与先前假设冲突时，说明冲突，以仓库为准。
+- Stage only reviewed files within scope; never revert the user's other changes.
+- Before committing, show the verdict, files to stage, commit message, and checks run or skipped, then wait for confirmation.
+- Do not create tags.
+- Before pushing, confirm branch, remote, commits to push, and remaining dirty files, then run
+  `git push --no-follow-tags -u <remote> HEAD:<branch>`.
+- Never use `--force`. Confirm separately before pushing to the default branch (`main` or `master`).
+- When repository evidence contradicts an earlier assumption, say so and trust the repository.

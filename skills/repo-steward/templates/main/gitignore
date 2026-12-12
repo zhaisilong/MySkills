@@ -1,8 +1,8 @@
-# 模块软链接按个人路径建立，不进版本库
+# Module symlinks point to personal paths and stay out of version control
 modules/*
 !modules/.gitkeep
 
-# 临时文件、待删除文件和运行产物不进版本库，只保留目录
+# Temporary files, files awaiting deletion, and run outputs stay out of version control; only the folders are kept
 tmp/*
 !tmp/.gitkeep
 trash/*
