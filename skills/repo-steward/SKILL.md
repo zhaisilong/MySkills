@@ -59,7 +59,7 @@ Add when needed: a module `NOMENCLATURE.md` (module-specific terms only) and `DE
 - **History** lives in Git and the CHANGELOG; docs describe the present. DECISIONS holds decisions not yet folded into ARCHITECTURE or other docs.
 - **docs/plan.md** uses sections for status (in progress, blocked, next, dropped); finished items are removed and recorded in the CHANGELOG.
 - **docs/inbox/** holds research and drafts and is under version control; a non-empty inbox is a reminder to tidy up.
-- **tmp/** can be wiped at any time; **trash/** is a holding area for deletions, emptied by the author; **works/** holds run outputs and raw results. Their contents stay out of version control.
+- **tmp/** can be wiped at any time except `tmp/handoff/`, which keeps session handoffs; **trash/** is a holding area for deletions, emptied by the author; **works/** holds run outputs and raw results. Their contents stay out of version control.
 - **NOMENCLATURE**: main defines project-wide rules; modules only add to them, never contradict them. This is the one place a module may refer upward.
 - **Links**: main uses `modules/<module>/...`; modules refer to each other by GitHub URL or by name in text, never by relative path, so each module stands alone.
 - **Search**: `modules/` contains symlinks, so use `rg -L` or `grep -R`.

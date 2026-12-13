@@ -10,7 +10,7 @@
 
 ## Sessions
 
-- [handoff-steward](skills/handoff-steward/SKILL.md): save the current session's handoff as `handoff-<timestamp>.md` in the working directory so the next session can pick up the work.
+- [handoff-steward](skills/handoff-steward/SKILL.md): write the current session's handoff into `tmp/handoff/`, grouped by main, side, and other tasks, so the next session can pick up the work; resume from the latest handoff.
 
 ## Documentation
 

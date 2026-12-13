@@ -2,6 +2,13 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.3.0 - 2026-12-13
+
+- Changed: handoff-steward writes to `tmp/handoff/` at the repository root instead of the working directory, and warns when that path is not ignored by Git.
+- Changed: a handoff opens with an overall summary and is grouped into main task, side tasks, and other, each described with guiding themes (summary, background, significance, history, current state, conclusions, discussion, future) rather than a fixed form; it gathers Git state before writing and links the previous handoff.
+- Added: handoff-steward's resume mode reads the latest handoff, reports what changed in the repository since, and continues from the main task's next steps.
+- Changed: repo-steward's layout keeps `tmp/handoff/` when the rest of `tmp/` is wiped.
+
 ## v1.2.0 - 2026-12-12
 
 - Added: the `handoff-steward` skill, which saves the current session's handoff as `handoff-<YYYYMMDD-HHMM>.md` in the working directory without overwriting, committing, or editing other files.
