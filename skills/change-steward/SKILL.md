@@ -55,15 +55,16 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
    - minor: new workflows, commands, options, formats, or directory layouts.
    - major: ask the user first.
    - Read the version from `pyproject.toml`, `package.json`, `Cargo.toml`, or similar; without one, the latest `CHANGELOG.md` heading is the version.
-   - **Commit cadence**: commit in minor or major units. When the change is patch-level only, suggest accumulating instead of committing; accumulated fixes go out with the next minor under one version entry. Suggest a standalone patch commit only when the user asks, the bug is affecting others, the user is switching task, branch, or machine, or the uncommitted diff is getting too large to review.
+   - **Commit cadence**: commit at key steps, ideally one minor or major version per commit. When the change is patch-level only, or an intermediate step toward a minor, suggest accumulating instead of committing; accumulated work goes out with the next key commit under one version entry. Suggest a standalone patch commit only when the user asks, the bug is affecting others, the user is switching task, branch, or machine, or the uncommitted diff is getting too large to review.
+   - **Push cadence**: push a few key commits together rather than after every commit, unless others are waiting on the change or the user is switching machine.
 
 6. **Consistency**: CHANGELOG, DECISIONS, version, tests, and the actual diff describe the same scope. When a check is too heavy or cannot run, say it was not run.
 
 7. **Verdict**
-   - `accumulate`: the change is fine but patch-level only; suggest accumulating, list what has accumulated, and say when to commit.
+   - `accumulate`: the change is fine but patch-level only or an intermediate step; suggest accumulating, list what has accumulated, and say when to commit.
    - `not ready`: unclear scope, inconsistent CHANGELOG or version, failing or missing checks, a safety hit, or unrelated files mixed in.
    - `commit ready`: files reviewed, CHANGELOG, DECISIONS, and version updated as needed, required checks passed, skipped checks listed, other doc mismatches reported.
-   - `push ready`: commits are local, branch and upstream are clear, the working tree is clean or the reason is stated.
+   - `push ready`: local commits form a set of key steps worth pushing together, branch and upstream are clear, and the working tree is clean or the reason is stated.
    - End the report with a reminder when `docs/inbox/` or `trash/` is not empty, saying how many files each holds.
 
 ## Commit and push
@@ -73,5 +74,5 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
 - Do not create tags.
 - Before pushing, confirm branch, remote, commits to push, and remaining dirty files, then run
   `git push --no-follow-tags -u <remote> HEAD:<branch>`.
-- Never use `--force`. Confirm separately before pushing to the default branch (`main` or `master`).
+- Never use `--force`. Working directly on the default branch (`main` or `master`) is normal; the confirmation before pushing covers it, with no separate step.
 - When repository evidence contradicts an earlier assumption, say so and trust the repository.

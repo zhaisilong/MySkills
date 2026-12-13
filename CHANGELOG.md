@@ -2,6 +2,11 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.4.0 - 2026-12-13
+
+- Changed: the personal AGENTS layer commits at key steps, ideally one minor version per commit, and pushes a few key commits together.
+- Changed: change-steward follows that cadence: `accumulate` also covers intermediate steps toward a minor, `push ready` waits for a set of key commits, and pushing to `main` needs no confirmation beyond the usual one before a push.
+
 ## v1.3.0 - 2026-12-13
 
 - Changed: handoff-steward writes to `tmp/handoff/` at the repository root instead of the working directory, and warns when that path is not ignored by Git.
