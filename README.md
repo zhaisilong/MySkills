@@ -14,23 +14,33 @@ git pull --ff-only   # later updates
 
 ## Install skills
 
+Skills are installed as symlinks, so `git pull` updates them with no reinstall. By default `install.sh` links them for both tools:
+
+| Tool | User-level directory | Project-level directory | Pick a skill |
+| --- | --- | --- | --- |
+| Codex CLI | `~/.agents/skills` | `<project>/.agents/skills` | type `$change-steward` |
+| Claude Code | `~/.claude/skills` | `<project>/.claude/skills` | type `/change-steward`, or let it trigger |
+
 From the repository root:
 
 ```sh
-scripts/install.sh change-steward          # one skill into ~/.agents/skills
-scripts/install.sh --all                   # all skills
-scripts/install.sh --dir <project>/.agents/skills change-steward   # for one project only
-scripts/install.sh --update --all          # replace old copies with symlinks
+scripts/install.sh --all                              # every skill, for Codex and Claude Code
+scripts/install.sh --for claude change-steward        # one skill, Claude Code only (or --for codex)
+scripts/install.sh --project <project> --all          # for one project only
+scripts/install.sh --dir <dir> change-steward         # into exactly <dir>
+scripts/install.sh --list                             # what is installed where
+scripts/install.sh --update --all                     # replace old copies with symlinks
+scripts/install.sh --uninstall --all                  # remove the symlinks
 ```
 
-Skills are installed as symlinks, so `git pull` updates them with no reinstall. `--update` first shows how a local copy differs from the repository and backs the old copy up to `<install dir>-backup/`, where local edits can be recovered.
+`--update` first shows how a local copy differs from the repository and backs the old copy up to `<install dir>-backup/`, where local edits can be recovered. `--uninstall` removes only symlinks that point into this repository.
 
-In Codex CLI, type `$change-steward` to pick a skill; restart Codex if it is not listed. See the [Codex skills docs](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) for install locations.
+Restart the tool if a newly installed skill is not listed. If a skill disappears later, run `scripts/install.sh --list` and reinstall; Claude Code loads symlinked skills, but some of its updates have been reported to drop them. See the [Codex skills docs](https://developers.openai.com/codex/skills) and the [Claude Code skills docs](https://code.claude.com/docs/en/skills) for install locations.
 
 ## Conventions
 
 - Each skill lives in `skills/<skill>/SKILL.md`, with the directory name matching `name`; scripts and resources it needs sit in the same directory.
-- `agents/personal.md` is the single source of the author's personal AGENTS layer; repo-steward's `agents.sh` copies it into each repository's AGENTS.md. Edit it only here.
+- `agents/personal.md` is the single source of the author's personal AGENTS layer; repo-steward's `agents.sh` copies it into each repository's AGENTS.md by default; others can pass their own with `--personal` or `$AGENTS_PERSONAL`. Edit it only here.
 - Everything in this repository is written in English.
 - When adding a skill or changing what one is for, update the [skill index](INDEX.md) and the [changelog](CHANGELOG.md) in the same commit.
 - Changelog headings use `## vX.Y.Z - YYYY-MM-DD`, newest first.

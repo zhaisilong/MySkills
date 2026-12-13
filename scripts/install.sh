@@ -1,86 +1,149 @@
 #!/bin/sh
-# Install MySkills skills as symlinks.
-# Usage: scripts/install.sh [--update] [--dir DIR] (--all | SKILL...)
+# Install MySkills skills as symlinks for Codex and Claude Code.
+# Usage: scripts/install.sh [--for codex|claude|both] [--project DIR | --dir DIR] [--update | --uninstall] (--all | SKILL...)
+#        scripts/install.sh --list [--for ...] [--project DIR | --dir DIR]
 set -eu
 
 repo_root=$(cd "$(dirname "$0")/.." && pwd -P)
 skills_src="$repo_root/skills"
-dir="$HOME/.agents/skills"
-update=0
+tool=both
+project=""
+custom_dir=""
+action=install
 all=0
 names=""
 
 usage() {
   cat <<EOF
-Usage: scripts/install.sh [--update] [--dir DIR] (--all | SKILL...)
+Usage: scripts/install.sh [--for codex|claude|both] [--project DIR | --dir DIR] [--update | --uninstall] (--all | SKILL...)
+       scripts/install.sh --list [--for codex|claude|both] [--project DIR | --dir DIR]
 
-  --all       install every skill under skills/
-  --dir DIR   install directory, default ~/.agents/skills; for one project pass <project>/.agents/skills
-  --update    for an existing copy: show the diff, back it up to <DIR>-backup/, then replace it with a symlink
+  --for TOOL     codex: ~/.agents/skills; claude: ~/.claude/skills; both (default)
+  --project DIR  install for one project: DIR/.agents/skills and/or DIR/.claude/skills
+  --dir DIR      install into exactly DIR, ignoring --for
+  --all          every skill under skills/
+  --update       for an existing copy: show the diff, back it up to <install dir>-backup/, then replace it with a symlink
+  --uninstall    remove symlinks that point into this repository; copies and other links are left alone
+  --list         show each skill and whether it is installed in the chosen directories
 
 Available skills:
-$(ls "$skills_src" | sed 's/^/  /')
+$(for d in "$skills_src"/*/; do printf '  %s\n' "$(basename "$d")"; done)
 EOF
 }
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --update) update=1 ;;
+    --for) [ $# -ge 2 ] || { usage >&2; exit 2; }; tool=$2; shift ;;
+    --project) [ $# -ge 2 ] || { usage >&2; exit 2; }; project=$2; shift ;;
+    --dir) [ $# -ge 2 ] || { usage >&2; exit 2; }; custom_dir=$2; shift ;;
+    --update) action=update ;;
+    --uninstall) action=uninstall ;;
+    --list) action=list ;;
     --all) all=1 ;;
-    --dir) [ $# -ge 2 ] || { usage; exit 2; }; dir=$2; shift ;;
     -h|--help) usage; exit 0 ;;
-    -*) printf 'Unknown option: %s\n' "$1" >&2; usage; exit 2 ;;
-    *) names="$names $1" ;;
+    -*) printf 'Unknown option: %s\n' "$1" >&2; usage >&2; exit 2 ;;
+    *) names="$names
+$1" ;;
   esac
   shift
 done
 
-[ "$all" -eq 1 ] && names=$(ls "$skills_src")
-[ -n "$names" ] || { usage; exit 2; }
+case "$tool" in
+  codex) subdirs=".agents/skills" ;;
+  claude) subdirs=".claude/skills" ;;
+  both) subdirs=".agents/skills .claude/skills" ;;
+  *) printf 'Unknown tool: %s\n' "$tool" >&2; usage >&2; exit 2 ;;
+esac
+[ -z "$project" ] || [ -z "$custom_dir" ] || { echo '--project and --dir cannot be combined' >&2; exit 2; }
+if [ -n "$custom_dir" ]; then
+  dirs=$custom_dir
+else
+  base=$HOME
+  [ -z "$project" ] || base=$(cd "$project" && pwd -P)
+  dirs=""
+  for s in $subdirs; do dirs="$dirs
+$base/$s"; done
+fi
 
-mkdir -p "$dir"
-dir=$(cd "$dir" && pwd -P)
-backup_dir="$dir-backup"
+if [ "$all" -eq 1 ] || [ "$action" = list ]; then
+  names=$(for d in "$skills_src"/*/; do basename "$d"; done)
+fi
+[ -n "$names" ] || { usage >&2; exit 2; }
+
 status=0
+# Paths may contain spaces: split lists on newlines only.
+IFS='
+'
 
-for name in $names; do
-  src="$skills_src/$name"
-  dest="$dir/$name"
-
-  if [ ! -f "$src/SKILL.md" ]; then
-    printf 'Skipped %s: %s/SKILL.md not found\n' "$name" "$src" >&2
-    status=1
+for dir in $dirs; do
+  if [ "$action" = list ]; then
+    printf '%s\n' "$dir"
+    for name in $names; do
+      dest="$dir/$name"
+      if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$skills_src/$name" ]; then state="installed"
+      elif [ -L "$dest" ]; then state="other link -> $(readlink "$dest")"
+      elif [ -e "$dest" ]; then state="local copy"
+      else state="-"; fi
+      printf '  %-20s %s\n' "$name" "$state"
+    done
     continue
   fi
 
-  if [ -L "$dest" ]; then
-    target=$(readlink "$dest")
-    if [ "$target" = "$src" ]; then
-      printf 'Up to date: %s -> %s\n' "$dest" "$src"
-      continue
-    fi
-    if [ "$update" -eq 0 ]; then
-      printf 'Skipped %s: symlink points to %s; use --update to point it at this repository\n' "$name" "$target" >&2
-      status=1
-      continue
-    fi
-    rm "$dest"
-  elif [ -e "$dest" ]; then
-    if [ "$update" -eq 0 ]; then
-      printf 'Skipped %s: %s exists and is not a symlink; use --update to back it up and replace it\n' "$name" "$dest" >&2
-      status=1
-      continue
-    fi
-    printf '== %s: local copy vs repository (- local, + repository)\n' "$name"
-    diff -ru "$dest" "$src" || true
-    mkdir -p "$backup_dir"
-    backup="$backup_dir/$name-$(date +%Y%m%d%H%M%S)"
-    mv "$dest" "$backup"
-    printf 'Backed up: %s\n' "$backup"
-  fi
+  [ "$action" = uninstall ] || mkdir -p "$dir"
+  [ -d "$dir" ] || { printf 'Nothing to uninstall in %s\n' "$dir"; continue; }
+  dir=$(cd "$dir" && pwd -P)
+  backup_dir="$dir-backup"
 
-  ln -s "$src" "$dest"
-  printf 'Installed: %s -> %s\n' "$dest" "$src"
+  for name in $names; do
+    src="$skills_src/$name"
+    dest="$dir/$name"
+
+    if [ "$action" = uninstall ]; then
+      if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$src" ]; then
+        rm "$dest"
+        printf 'Removed: %s\n' "$dest"
+      elif [ -e "$dest" ] || [ -L "$dest" ]; then
+        printf 'Left alone %s: not a symlink into this repository\n' "$dest" >&2
+        status=1
+      fi
+      continue
+    fi
+
+    if [ ! -f "$src/SKILL.md" ]; then
+      printf 'Skipped %s: %s/SKILL.md not found\n' "$name" "$src" >&2
+      status=1
+      continue
+    fi
+
+    if [ -L "$dest" ]; then
+      target=$(readlink "$dest")
+      if [ "$target" = "$src" ]; then
+        printf 'Up to date: %s -> %s\n' "$dest" "$src"
+        continue
+      fi
+      if [ "$action" != update ]; then
+        printf 'Skipped %s: symlink points to %s; use --update to point it at this repository\n' "$dest" "$target" >&2
+        status=1
+        continue
+      fi
+      rm "$dest"
+    elif [ -e "$dest" ]; then
+      if [ "$action" != update ]; then
+        printf 'Skipped %s: exists and is not a symlink; use --update to back it up and replace it\n' "$dest" >&2
+        status=1
+        continue
+      fi
+      printf '== %s: local copy vs repository (- local, + repository)\n' "$dest"
+      diff -ru "$dest" "$src" || true
+      mkdir -p "$backup_dir"
+      backup="$backup_dir/$name-$(date +%Y%m%d%H%M%S)"
+      mv "$dest" "$backup"
+      printf 'Backed up: %s\n' "$backup"
+    fi
+
+    ln -s "$src" "$dest"
+    printf 'Installed: %s -> %s\n' "$dest" "$src"
+  done
 done
 
 exit "$status"

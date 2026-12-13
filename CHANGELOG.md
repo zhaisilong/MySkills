@@ -2,6 +2,15 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.5.0 - 2026-12-13
+
+- Added: repo-steward's `agents.sh` takes the personal layer from `--personal FILE` or `$AGENTS_PERSONAL`, and skips it with a note when no source exists, so the skill works when installed outside this repository.
+- Added: `agents.sh --adopt` keeps an existing hand-written AGENTS.md as the project rules; `--check` writes nothing and exits 1 with a diff when AGENTS.md is out of date.
+- Changed: `agents.sh` options can come in any order, and each generated block names its source file path as well as the repository and commit.
+- Changed: `scripts/install.sh` links skills for both Codex (`~/.agents/skills`) and Claude Code (`~/.claude/skills`) by default; `--for codex|claude` picks one, `--project DIR` installs into a project's directories, and `--dir` still installs into exactly one directory.
+- Added: `install.sh --list` shows what is installed where, and `--uninstall` removes symlinks that point into this repository.
+- Changed: the README's install section covers both tools in one table.
+
 ## v1.4.0 - 2026-12-13
 
 - Changed: the personal AGENTS layer commits at key steps, ideally one minor version per commit, and pushes a few key commits together.

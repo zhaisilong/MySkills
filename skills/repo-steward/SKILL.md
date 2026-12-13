@@ -69,11 +69,11 @@ Add when needed: a module `NOMENCLATURE.md` (module-specific terms only) and `DE
 
 AGENTS.md holds only what an agent cannot read from the code and would get wrong. If deleting a line would not cause a mistake, delete it.
 
-- **personal**: `agents/personal.md` in this skills repository; holds in every project.
+- **personal**: holds in every project. Source: `--personal FILE`, else `$AGENTS_PERSONAL`, else `agents/personal.md` in the skills repository this skill was installed from; skipped when none exists.
 - **family**: `agents/family.md` in a family's `main`; shared contracts.
 - **project**: the `# Project rules` section of the repository's own AGENTS.md.
 
-Put each rule in the narrowest layer where it always holds; a lower layer overrides only by naming the rule. Layers are copied, not linked, because a cloud agent often sees only one repository. Edit a layer at its source, commit, and rerun `agents.sh`; it rewrites the marked blocks only and refuses uncommitted sources or an AGENTS.md without markers.
+Put each rule in the narrowest layer where it always holds; a lower layer overrides only by naming the rule. Layers are copied, not linked, because a cloud agent often sees only one repository. Edit a layer at its source, commit, and rerun `agents.sh`; it rewrites the marked blocks only and keeps the text after them. It refuses uncommitted sources, and an existing AGENTS.md without markers unless `--adopt` is given, which keeps that file as the project rules. `--check` writes nothing and exits 1 with a diff when AGENTS.md is out of date, for checking several repositories after a layer changes.
 
 ## Out of scope
 
