@@ -2,6 +2,10 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.7.0 - 2026-12-15
+
+- Added: code-steward reviews code and tests without running them. It ranks findings by impact, suggests fixes, and separates issues introduced by a change from unrelated pre-existing problems.
+
 ## v1.6.0 - 2026-12-15
 
 - Changed: the personal AGENTS layer sets the dev-stage rules before 1.0: the author decides minor and major bumps while the agent may commit batched patch fixes; every push needs the author's approval; only `main` is kept on the remote; Python dependencies declare minimum versions only; no CI; our own schemas, functions, and formats stay unversioned and change in place, with model names exempt.

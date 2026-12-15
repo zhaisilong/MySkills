@@ -4,6 +4,10 @@
 
 - [repo-steward](skills/repo-steward/SKILL.md): scaffold a flat repository layout for a research project: a coordinating main repository, a regular module, or a vendors module that adapts upstreams; write AGENTS.md from personal, family, and project layers.
 
+## Code review
+
+- [code-steward](skills/code-steward/SKILL.md) reviews code and tests without running them, ranks findings by impact, and suggests fixes.
+
 ## Git and repository upkeep
 
 - [change-steward](skills/change-steward/SKILL.md): prepare changes before a commit or push: check for secrets, update CHANGELOG and DECISIONS, and decide whether it is ready; also for first commits.
