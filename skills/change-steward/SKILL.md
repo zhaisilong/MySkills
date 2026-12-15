@@ -1,11 +1,11 @@
 ---
 name: change-steward
-description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG and DECISIONS, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, wrap up changes, or asks whether something is ready to commit.
+description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG and DECISIONS, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, or asks whether changes are ready to commit. Not for session handoffs or for editing docs other than CHANGELOG and DECISIONS.
 ---
 
 # Change Steward
 
-Prepare finished work for a commit or push and decide whether it is ready. Not a Git hook. Never stage, commit, push, or revert without the user's explicit confirmation.
+Prepare finished work for a commit or push and decide whether it is ready. Not a Git hook. Never push or revert without the user's explicit confirmation. Never stage or commit without it either, unless the repository's AGENTS.md lets the agent commit that kind of change on its own (for example, batched patch-level fixes).
 
 **Language:** reply in the user's language. Write CHANGELOG and DECISIONS entries in the language the project already uses; in a new project, use the user's language.
 
@@ -23,6 +23,7 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
      `grep -nIiE '(api[_-]?key|secret|token|passw(or)?d|PRIVATE KEY|AKIA[0-9A-Z]{16})' <candidate files> | cut -d: -f1,2`
    - Never commit: `.env`, key or certificate files, files over 10 MB, datasets and model weights, notebooks with outputs, or the contents of `tmp/`, `trash/`, `works/`, `modules/` (keep only `.gitkeep`). Confirm `.gitignore` covers them.
    - Any hit makes the verdict `not ready`; list the locations and let the user judge false positives.
+   - **Project rules**: if the repository has an AGENTS.md, check the diff against its rules and report each likely violation with file and line, such as a pinned or upper-bounded dependency where only minimum versions are allowed, a new versioned name in source where versions are not yet used, or a new remote branch where only `main` is kept. Let the user decide; a violation alone does not block a commit.
 
 4. **CHANGELOG and decisions**: this skill maintains only `CHANGELOG.md` and `DECISIONS.md` and edits no other docs.
    - Record user-visible changes in behavior, interfaces, workflows, or compatibility in `CHANGELOG.md`; suggest creating it if missing. Keep the existing format; for a new file use:
@@ -51,12 +52,12 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
    - When README, the plan, or other docs disagree with the change (a command changed, a plan item is done), list it in the report and leave it to the author.
 
 5. **Version**
-   - patch: fixes, docs, tests, dependency or environment tweaks.
-   - minor: new workflows, commands, options, formats, or directory layouts.
-   - major: ask the user first.
+   - patch: fixes, docs, tests, dependency or environment tweaks. The agent may choose a patch bump.
+   - minor: new workflows, commands, options, formats, or directory layouts. Propose it; the user decides.
+   - major: propose it; the user decides.
    - Read the version from `pyproject.toml`, `package.json`, `Cargo.toml`, or similar; without one, the latest `CHANGELOG.md` heading is the version.
-   - **Commit cadence**: commit at key steps, ideally one minor or major version per commit. When the change is patch-level only, or an intermediate step toward a minor, suggest accumulating instead of committing; accumulated work goes out with the next key commit under one version entry. Suggest a standalone patch commit only when the user asks, the bug is affecting others, the user is switching task, branch, or machine, or the uncommitted diff is getting too large to review.
-   - **Push cadence**: push a few key commits together rather than after every commit, unless others are waiting on the change or the user is switching machine.
+   - **Commit cadence**: batch patch-level fixes rather than committing each one; commit a minor or major when the user decides it is due. Suggest a standalone patch commit only when the user asks, the bug is affecting others, the user is switching task, branch, or machine, or the uncommitted diff is getting too large to review.
+   - **Push cadence**: push a few key commits together rather than after every commit, and only with the user's approval.
 
 6. **Consistency**: CHANGELOG, DECISIONS, version, tests, and the actual diff describe the same scope. When a check is too heavy or cannot run, say it was not run.
 
@@ -74,5 +75,5 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
 - Do not create tags.
 - Before pushing, confirm branch, remote, commits to push, and remaining dirty files, then run
   `git push --no-follow-tags -u <remote> HEAD:<branch>`.
-- Never use `--force`. Working directly on the default branch (`main` or `master`) is normal; the confirmation before pushing covers it, with no separate step.
+- Never use `--force`. Every push needs the user's approval, including to the default branch (`main` or `master`); working directly on it is normal and needs no extra step beyond that approval.
 - When repository evidence contradicts an earlier assumption, say so and trust the repository.

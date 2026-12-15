@@ -1,6 +1,6 @@
 ---
 name: repo-steward
-description: Scaffold a flat repository layout for a research project - a coordinating main repository, a regular module, or a vendors module that adapts upstream repositories. Creates README, ARCHITECTURE, CHANGELOG, docs/, and tmp/, trash/, works/ without overwriting existing files, and writes AGENTS.md from personal, family, and project layers. Use when starting a new project or module, initializing a repository, or setting up a project skeleton.
+description: Scaffold a flat repository layout for a research project - a coordinating main repository, a regular module, or a vendors module that adapts upstream repositories. Creates README, ARCHITECTURE, CHANGELOG, docs/, and tmp/, trash/, works/ without overwriting existing files, and writes AGENTS.md from personal, family, and project layers. Use when starting a new project or module, initializing a repository, setting up a project skeleton, or regenerating AGENTS.md. Not for tidying docs in an existing repository.
 ---
 
 # Repo Steward
@@ -25,12 +25,13 @@ Never overwrites existing files, runs `git init`, or commits.
 2. Run `<this skill's directory>/scripts/scaffold.sh <main|module|vendors> <target> [--name <name>]`.
 3. Fill in the README's purpose with the user. Leave the other files as skeletons until they are needed.
 4. For `main`: register modules in `modules.tsv` and link each one under `modules/`: `ln -s <local module path> modules/<module>`.
-5. AGENTS.md: run `<this skill's directory>/scripts/agents.sh <target> [--family <main>/agents/family.md]`; see [AGENTS layers](#agents-layers).
+5. AGENTS.md: run `<this skill's directory>/scripts/agents.sh <target> [--personal FILE] [--family <main>/agents/family.md] [--adopt] [--check]`; see [AGENTS layers](#agents-layers).
 
 ## Layout
 
 ```
 main/
+  AGENTS.md          generated layers plus the project's own rules
   README.md          purpose, module map, where to start, local layout
   ARCHITECTURE.md    how modules fit together
   NOMENCLATURE.md    project-wide terms and identifier rules
@@ -71,12 +72,12 @@ AGENTS.md holds only what an agent cannot read from the code and would get wrong
 
 - **personal**: holds in every project. Source: `--personal FILE`, else `$AGENTS_PERSONAL`, else `agents/personal.md` in the skills repository this skill was installed from; skipped when none exists.
 - **family**: `agents/family.md` in a family's `main`; shared contracts.
-- **project**: the `# Project rules` section of the repository's own AGENTS.md.
+- **project**: the `# Project rules` section of the repository's own AGENTS.md: everything after the generated blocks.
 
-Put each rule in the narrowest layer where it always holds; a lower layer overrides only by naming the rule. Layers are copied, not linked, because a cloud agent often sees only one repository. Edit a layer at its source, commit, and rerun `agents.sh`; it rewrites the marked blocks only and keeps the text after them. It refuses uncommitted sources, and an existing AGENTS.md without markers unless `--adopt` is given, which keeps that file as the project rules. `--check` writes nothing and exits 1 with a diff when AGENTS.md is out of date, for checking several repositories after a layer changes.
+Put each rule in the narrowest layer where it always holds; a lower layer overrides only by naming the rule. Layers are copied, not linked, because a cloud agent often sees only one repository. Edit a layer at its source, commit, and rerun `agents.sh`; it rewrites the marked blocks only and keeps the text after them. It refuses uncommitted sources, and an existing AGENTS.md without markers unless `--adopt` is given, which keeps that file as the project rules under a `# Project rules` heading. `--check` writes nothing and exits 1 with a diff when AGENTS.md is out of date, for checking several repositories after a layer changes.
 
 ## Out of scope
 
-- No CLAUDE.md or other agent-specific files; agents that do not read AGENTS.md are pointed at it by their own settings.
+- No CLAUDE.md or other agent-specific files. Claude Code reads CLAUDE.md, not AGENTS.md: point it there with a CLAUDE.md holding the single line `@AGENTS.md`, added by hand; other agents that do not read AGENTS.md are pointed at it by their own settings.
 - No language-specific files (pyproject.toml, package.json, and so on).
 - No overwriting; when `.gitignore` exists, print the entries to merge instead.

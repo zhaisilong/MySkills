@@ -2,6 +2,14 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.6.0 - 2026-12-15
+
+- Changed: the personal AGENTS layer sets the dev-stage rules before 1.0: the author decides minor and major bumps while the agent may commit batched patch fixes; every push needs the author's approval; only `main` is kept on the remote; Python dependencies declare minimum versions only; no CI; our own schemas, functions, and formats stay unversioned and change in place, with model names exempt.
+- Changed: change-steward follows those rules: it may choose a patch bump but only proposes minor and major ones, may commit without asking where the repository's AGENTS.md allows it, needs approval for every push, and reports diff lines that likely break the AGENTS.md rules.
+- Changed: `agents.sh --adopt` adds a `# Project rules` heading when the adopted file has none.
+- Changed: repo-steward's docs list AGENTS.md in the `main` layout, show all `agents.sh` options, and explain pointing Claude Code at AGENTS.md with a one-line CLAUDE.md (`@AGENTS.md`).
+- Changed: skill descriptions no longer share the "wrap up" trigger, and each says what it is not for.
+
 ## v1.5.0 - 2026-12-13
 
 - Added: repo-steward's `agents.sh` takes the personal layer from `--personal FILE` or `$AGENTS_PERSONAL`, and skips it with a note when no source exists, so the skill works when installed outside this repository.

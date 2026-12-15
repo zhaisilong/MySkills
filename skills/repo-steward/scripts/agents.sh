@@ -89,6 +89,7 @@ trap 'rm -f "$tmp"' EXIT
     awk '/^<!-- END (personal|family) layer -->$/ { n = NR } { l[NR] = $0 } END { for (i = n + 1; i <= NR; i++) print l[i] }' "$out"
   elif [ -f "$out" ]; then
     echo
+    grep -q '^# Project rules$' "$out" || printf '# Project rules\n\n'
     cat "$out"
   else
     cat "$here/../templates/agents/project.md"

@@ -1,6 +1,6 @@
 ---
 name: handoff-steward
-description: Write a handoff for the current session into tmp/handoff/ so the next session - another agent, machine, or day - can pick up the work, or resume from the latest handoff there. Use when the user asks for a handoff, wants to wrap up or pause a session, is about to switch agent or machine, or asks to continue or resume earlier work.
+description: Write a handoff for the current session into tmp/handoff/ so the next session - another agent, machine, or day - can pick up the work, or resume from the latest handoff there. Use when the user asks for a handoff, wants to pause or end a session, is about to switch agent or machine, or asks to continue or resume earlier work. Not for commit preparation or project docs.
 ---
 
 # Handoff Steward
