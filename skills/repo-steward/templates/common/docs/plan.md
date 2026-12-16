@@ -1,19 +1,7 @@
 # Plan
 
-<!--
-Sections are the status: moving an item between sections changes its status. Start each item with its feature id, for example:
-- batch-score: 3/5 (parsing, scoring, parallel done; caching not started)
-Remove finished items from here and record them in CHANGELOG.md.
--->
+<!-- The single plan file: all phases and ad-hoc tasks go here; never create other plan files. Future work only; finished phases leave the plan and go to CHANGELOG.md. Phases are versions (vmajor.minor.patch.devN) with a goal and a done-when line; items sit one level below and say what changes and how to check it. -->
 
-## In progress
+Current: v0.1.0. Goal:
 
-## Blocked
-
-<!-- Give the reason, what it is waiting for, and since when. -->
-
-## Next
-
-## Dropped
-
-<!-- Give the reason, or link to the DECISIONS.md entry. -->
+## Open questions

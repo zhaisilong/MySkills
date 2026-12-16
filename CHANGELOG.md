@@ -2,6 +2,12 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.8.2 - 2026-12-16
+
+- Changed: repo-steward is shorter and principle-level: hard rules (never overwrite existing files, no `git init` or commits, confirm kind, target, and name first), the repository kinds and layout, how main, modules, root files, docs/, and scratch folders fit together, and the AGENTS layers; the step-by-step usage, the `cards/` note, and the long `agents.sh` description are gone.
+- Changed: the `docs/plan.md` template is the single plan file: future work only, phases and items numbered `vmajor.minor.patch.devN`, never other plan files; README templates no longer title features with feature ids.
+- Changed: the NOMENCLATURE template replaces the long model-name example and regex with a one-line hint.
+
 ## v1.8.1 - 2026-12-16
 
 - Changed: doc-steward treats the docs as one system and leaves more to the agent's judgment: fewer procedural steps, with principles for clear page roles, one home per fact, present tense, and agreement with the code (checked by reading, unconfirmed items marked inferred).

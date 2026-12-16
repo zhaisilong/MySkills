@@ -2,7 +2,7 @@
 
 ## Project setup
 
-- [repo-steward](skills/repo-steward/SKILL.md): scaffold a flat repository layout for a research project: a coordinating main repository, a regular module, or a vendors module that adapts upstreams; write AGENTS.md from personal, family, and project layers.
+- [repo-steward](skills/repo-steward/SKILL.md): scaffold a flat repository layout for a research project (a coordinating main repository, a regular module, or a vendors module that adapts upstreams) without overwriting files; write AGENTS.md from personal, family, and project layers.
 
 ## Code review
 

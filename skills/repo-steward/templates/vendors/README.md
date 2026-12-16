@@ -20,7 +20,7 @@ pip install -e .
 
 ## Features
 
-<!-- One subsection per feature, titled with its feature id; describe what it does, how to use it, and fixed limitations. Progress belongs in docs/plan.md. -->
+<!-- One subsection per feature: what it does, how to use it, fixed limitations. Progress belongs in docs/plan.md. -->
 
 ## Known issues
 
