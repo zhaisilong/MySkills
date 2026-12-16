@@ -20,4 +20,4 @@
 
 ## Documentation
 
-- [doc-steward](skills/doc-steward/SKILL.md): tidy a project's docs: classify content, rename and relocate files to match it, merge duplicates, unify the writing style, and execute after the plan is confirmed.
+- [doc-steward](skills/doc-steward/SKILL.md): tidy a project's docs as one system: give each page a clear role, compress by merging, condensing, and dropping stale content, clear the inbox, keep docs consistent with the code, and execute after the plan is confirmed.

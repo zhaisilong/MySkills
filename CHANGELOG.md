@@ -2,6 +2,12 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.8.1 - 2026-12-16
+
+- Changed: doc-steward treats the docs as one system and leaves more to the agent's judgment: fewer procedural steps, with principles for clear page roles, one home per fact, present tense, and agreement with the code (checked by reading, unconfirmed items marked inferred).
+- Changed: doc-steward makes compression a first-class goal, so each pass should leave the docs smaller and tighter, and deletes inbox items once they are folded into the docs or no longer needed.
+- Changed: doc-steward backs up only docs that Git cannot restore, numbers findings `D1`, `D2`, ..., does not commit but suggests a commit split, and is not for code review or CHANGELOG entries.
+
 ## v1.8.0 - 2026-12-16
 
 - Added: version-steward decides and checks version numbers in the `vmajor.minor.patch.devN` scheme. It separates released, working, and target versions, classifies a change as none, dev, patch, minor, or major, lets the author decide every minor and major target, and asks before changing a stable or preview interface at any version.
