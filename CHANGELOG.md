@@ -2,6 +2,12 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.8.0 - 2026-12-16
+
+- Added: version-steward decides and checks version numbers in the `vmajor.minor.patch.devN` scheme. It separates released, working, and target versions, classifies a change as none, dev, patch, minor, or major, lets the author decide every minor and major target, and asks before changing a stable or preview interface at any version.
+- Changed: change-steward knows the none and dev levels, treats a dev working version ahead of the latest released CHANGELOG heading as consistent, and records dev versions under their target instead of giving them their own heading.
+- Changed: the personal AGENTS layer writes "before v1.0.0", and asks the author before changing a schema, function, or format that the docs mark stable or preview, even before v1.0.0.
+
 ## v1.7.0 - 2026-12-15
 
 - Added: code-steward reviews code and tests without running them. It ranks findings by impact, suggests fixes, and separates issues introduced by a change from unrelated pre-existing problems.
