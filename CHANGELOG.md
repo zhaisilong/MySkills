@@ -2,6 +2,12 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.9.0 - 2026-12-17
+
+- Added: plan-steward keeps a project's plan in one file, `docs/plan.md`, with four modes: write a new plan, adjust it, check out a finished phase, or clear checked-out phases. Phases and items use stable ids (`P1`, `P1.1`); a version is proposed only when a phase is checked out, and the author decides minor and major ones.
+- Changed: the personal AGENTS layer keeps plans only in `docs/plan.md` and forbids other plan files.
+- Changed: the `docs/plan.md` template numbers phases and items with ids (`P1`, `P1.1`) instead of versions.
+
 ## v1.8.2 - 2026-12-16
 
 - Changed: repo-steward is shorter and principle-level: hard rules (never overwrite existing files, no `git init` or commits, confirm kind, target, and name first), the repository kinds and layout, how main, modules, root files, docs/, and scratch folders fit together, and the AGENTS layers; the step-by-step usage, the `cards/` note, and the long `agents.sh` description are gone.

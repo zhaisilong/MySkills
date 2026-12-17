@@ -14,6 +14,10 @@
 
 - [change-steward](skills/change-steward/SKILL.md): prepare changes before a commit or push: check for secrets, update CHANGELOG and DECISIONS, and decide whether it is ready; also for first commits.
 
+## Planning
+
+- [plan-steward](skills/plan-steward/SKILL.md): keep the plan in one file, `docs/plan.md`: write a new plan, adjust it, check out a finished phase, or clear checked-out phases; phases and items carry ids, and versions are decided at checkout.
+
 ## Sessions
 
 - [handoff-steward](skills/handoff-steward/SKILL.md): write the current session's handoff into `tmp/handoff/`, grouped by main, side, and other tasks, so the next session can pick up the work; resume from the latest handoff.
