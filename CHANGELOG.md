@@ -2,6 +2,10 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.9.1 - 2026-12-17
+
+- Changed: the personal AGENTS layer merges its three version rules into one short line (author decides minor and major, no tags or releases, ask before changing stable or preview interfaces, change our own interfaces in place before v1.0.0) and leaves the details to version-steward.
+
 ## v1.9.0 - 2026-12-17
 
 - Added: plan-steward keeps a project's plan in one file, `docs/plan.md`, with four modes: write a new plan, adjust it, check out a finished phase, or clear checked-out phases. Phases and items use stable ids (`P1`, `P1.1`); a version is proposed only when a phase is checked out, and the author decides minor and major ones.
