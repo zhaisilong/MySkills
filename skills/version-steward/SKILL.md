@@ -9,9 +9,10 @@ Settle what the version is, what a change means for it, who decides, and whether
 
 **Hard rules:**
 
-1. The agent proposes; the author decides every minor and major target. The agent may pick none, dev, or patch.
-2. Edit version fields only after the author approves that version; the approval covers its fields unless limited. No tags or releases.
-3. A stable or preview interface is protected at any version: ask before changing it.
+1. The author decides every minor and major target; the agent proposes and edits version fields only after approval.
+2. The agent decides dev and patch, and may edit their fields and commit without asking when all hold: version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected. Otherwise report and wait.
+3. No tags, pushes to release branches, or releases: those are the author's.
+4. A stable or preview interface is protected at any version: ask before changing it.
 
 ## Format and stages
 
@@ -30,15 +31,15 @@ Settle what the version is, what a change means for it, who decides, and whether
 
 Classify against the released version and the approved target.
 
-| Level | For | Decides |
+| Level | For | Edit and commit |
 | --- | --- | --- |
-| none | inspection, planning, work inside the approved target | agent |
-| dev | another iteration toward an approved target | agent |
-| patch | compatible corrections: bugs, docs, tests, dependencies | agent |
-| minor | new commands, options, formats, layouts; breaking changes before v1.0.0 | author |
-| major | `v1.0.0`; breaking a stable public interface | author |
+| none | inspection, planning, work inside the approved target | nothing to edit |
+| dev | another iteration toward an approved target | agent, under rule 2 |
+| patch | compatible corrections: bugs, docs, tests, dependencies | agent, under rule 2 |
+| minor | new commands, options, formats, layouts; breaking changes before v1.0.0 | after author approval |
+| major | `v1.0.0`; breaking a stable public interface | after author approval |
 
-- A dev may lead to a patch, minor, or major target; the agent increments `devN` but never changes the target.
+- A dev may lead to a patch, minor, or major target; the agent only increments `devN`, never changes or invents the target, and asks before starting a dev series when no target is approved.
 - Bump the highest level reached and reset those below: `v0.3.2` plus a new command is `v0.4.0`. A bug fixed on the way to `v0.4.0` stays in it.
 - Batch patch-level changes under one bump. Dev versions get no CHANGELOG heading unless the project does otherwise. Never reuse a released number.
 
@@ -51,13 +52,15 @@ Classify against the released version and the approved target.
 
 ## Report
 
-Change nothing; report, then wait:
+For an automatic dev or patch bump, edit, commit, and tell the author in one line: from, to, and why. Example: `v0.4.0.dev2` -> `v0.4.0.dev3`: adds `--subset` toward the approved `v0.4.0`.
+
+Otherwise change nothing; report, then wait:
 
 - Released, working (if different), target (if approved); consistency
 - Level, with a one-sentence reason
 - Interface impact: none, compatible, breaking, or unknown
 - Proposed version and the author decision needed
 
-After approval, update the source of truth and derived fields, and name the CHANGELOG heading needed without writing it.
+After approval, update the source of truth and derived fields. Name the CHANGELOG heading needed without writing it; a patch heading waits for the release.
 
 Example: released `v0.3.2`, `pyproject.toml` agrees. Adds `--subset` and renames the internal `score` column to `affinity`: minor, breaking but below v1.0.0, so changed in place. Proposed `v0.4.0`; needs your approval.

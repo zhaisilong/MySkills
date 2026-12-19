@@ -10,7 +10,7 @@
 
 ## Git and repository upkeep
 
-- [version-steward](skills/version-steward/SKILL.md): decide and check version numbers in the `vmajor.minor.patch.devN` scheme: released, working, and target versions, which level a change bumps, and when a stable or preview interface needs the author first.
+- [version-steward](skills/version-steward/SKILL.md): decide and check version numbers in the `vmajor.minor.patch.devN` scheme: released, working, and target versions, which level a change bumps, which dev and patch bumps the agent may commit itself, and when a stable or preview interface needs the author first.
 
 - [change-steward](skills/change-steward/SKILL.md): prepare changes before a commit or push: check for secrets, update CHANGELOG and DECISIONS, and decide whether it is ready; also for first commits.
 
