@@ -2,6 +2,11 @@
 
 Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Changed, Fixed, or Removed, and describe behavior and impact rather than implementation details.
 
+## v1.10.0 - Unreleased
+
+- Changed: version-steward lets the agent edit and commit dev and patch versions without prior approval when version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected; otherwise it reports and waits. Minor and major still need the author, the agent never changes or invents a dev target, tags, release-branch pushes, and releases stay with the author, and each automatic bump is reported in one line (from, to, why).
+- Changed: the personal AGENTS layer and change-steward follow the same rule for dev and patch bumps.
+
 ## v1.9.1 - 2026-12-17
 
 - Changed: the personal AGENTS layer merges its three version rules into one short line (author decides minor and major, no tags or releases, ask before changing stable or preview interfaces, change our own interfaces in place before v1.0.0) and leaves the details to version-steward.

@@ -53,8 +53,8 @@ Prepare finished work for a commit or push and decide whether it is ready. Not a
 
 5. **Version** (`vmajor.minor.patch.devN`, written with the `v` in CHANGELOG headings)
    - none: work inside an already approved target version; no new bump.
-   - dev: an intermediate, unreleased step toward an approved target (`v0.4.0.dev2`). The agent may increment `devN`, never the target.
-   - patch: fixes, docs, tests, dependency or environment tweaks. The agent may choose a patch bump.
+   - dev: an intermediate, unreleased step toward an approved target (`v0.4.0.dev2`). The agent may increment `devN` and commit it under version-steward's rules, never change the target.
+   - patch: fixes, docs, tests, dependency or environment tweaks. The agent may choose a patch bump and commit it under version-steward's rules.
    - minor: new workflows, commands, options, formats, or directory layouts; before v1.0.0, also breaking changes. Propose it; the user decides.
    - major: propose it; the user decides.
    - **Released vs working version**: the released version is the latest dated `CHANGELOG.md` heading; the working version is the one in `pyproject.toml`, `package.json`, `Cargo.toml`, or similar. A dev working version ahead of the release is consistent, not a conflict. Dev versions get no CHANGELOG heading of their own; record their changes under the target version.
