@@ -28,4 +28,4 @@
 
 ## Communication
 
-- [mail-steward](skills/mail-steward/SKILL.md): draft, reply to, or polish an email so it is short, leads with the ask, and is ready to paste; never sends, and marks missing facts as placeholders.
+- [mail-steward](skills/mail-steward/SKILL.md): send mail between agents of different modules, functions, or sessions through each module's `docs/inbox/`, and check the local inbox: close what is done or simple, move it to `trash/`, and leave the rest open.
