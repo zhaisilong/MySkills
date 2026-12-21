@@ -5,81 +5,38 @@ description: Write a handoff for the current session into tmp/handoff/ so the ne
 
 # Handoff Steward
 
-Carry a session's work over to the next one. Two modes: **write** a handoff at the end of a session, and **resume** from the latest one at the start of the next.
-
-**Language:** write in the user's language.
+Carry a session's work to the next one: **write** a handoff at the end, **resume** from the latest at the start. Write in the user's language.
 
 ## Where
 
-- Directory: `tmp/handoff/` at the repository root (`git rev-parse --show-toplevel`); outside a repository, under the working directory. Create it if missing.
-- File: `handoff-<YYYYMMDD-HHMM>.md`, local time. Never overwrite: if the name exists, add seconds (`-HHMMSS`).
-- `tmp/handoff/` is kept when the rest of `tmp/` is cleaned, and stays out of version control. If `git check-ignore -q tmp/handoff/x.md` fails, warn the user that the file could be committed; do not edit `.gitignore`.
+`tmp/handoff/handoff-<YYYYMMDD-HHMM>.md` (local time) at the repository root, or the working directory outside a repository. Never overwrite; on a clash add seconds. The folder stays out of Git and survives `tmp/` cleanups: if `git check-ignore -q tmp/handoff/x.md` fails, warn the user, do not edit `.gitignore`.
 
 ## Write
 
-1. **Gather facts first**, so the current state comes from the repository rather than memory. In a Git repository:
-   - `git status --short --branch`, `git log --oneline -10`, `git stash list`
-   - with an upstream: `git log --oneline '@{upstream}..HEAD'`
-   - anything still running that the session started: job ids, process ids, where the output goes
-2. **Find the previous handoff** in `tmp/handoff/`; if there is one, link it on the first line (`Previous: handoff-....md`) and carry over only what is still open.
-3. **Write the file** as described in [Content](#content).
-4. **Check it**: could an agent that never saw this conversation take the first next step within five minutes? If not, add what is missing.
-5. Tell the user the path. Write only this file: no commits, no edits to anything else.
-
-## Content
-
-Open with a two- or three-sentence overall summary: what happened, where it stopped, and what to do first.
-
-Then group by task:
-
-- **Main task**: the goal the session was working toward.
-- **Side tasks**: work done along the way that serves the main task or will matter again.
-- **Other**: loose ends, observations, and ideas worth keeping.
-
-Leave out a group with nothing in it. Under each task, cover what is worth carrying over, using these themes as a guide rather than a form; skip any with nothing to say, and order and size them as the task needs:
-
-- **Summary**: the task in a sentence or two.
-- **Background**: what the next session must know to make sense of it.
-- **Significance**: why it matters and what depends on it.
-- **History**: the path so far in brief, including dead ends and why they failed.
-- **Current state**: where it stands now: branch, short HEAD sha, uncommitted files, running jobs, key paths, data and model versions.
-- **Conclusions**: what was settled, and on what evidence.
-- **Discussion**: open questions, trade-offs, and decisions waiting on the user.
-- **Future**: next steps in order; write the first one as something that can be run or done directly.
-
-## Rules
-
-- Record what the files and history do not show; point to commits, files, and paths instead of copying diffs or logs.
-- Use absolute dates and commit hashes, not "just now" or "recently".
-- Mark what was verified in this session and what is assumed.
-- Never write secret values; name the environment variable instead.
-- Aim for one page. Length is not quality; a handoff that cannot be read in two minutes will be skimmed.
-
-## Resume
-
-When the user asks to continue earlier work:
-
-1. Read the newest file in `tmp/handoff/` (or the one the user names), and the ones it links to only if needed.
-2. Compare it with the repository now: branch, HEAD, uncommitted files, whether running jobs have finished.
-3. Report in a few lines what the handoff says, what has changed since, and what you will do first; then continue from the main task's next steps unless the user redirects.
-4. Trust the repository over the handoff where they disagree, and say so.
-
-## Example
+1. Take the state from the repository, not memory: `git status --short --branch`, `git log --oneline -10`, `git stash list`, unpushed commits, and any job the session started (id, output path).
+2. Write only the handoff file, then tell the user its path. Only the head is fixed:
 
 ```markdown
 Previous: handoff-20261210-1830.md
-
-Scoring now runs end to end on the 2k validation set; the cache layer is half done. Next: finish `cache.py` and rerun `scripts/score.sh --subset val2k` to compare timings.
-
-## Main task: batch scoring with cache
-
-- **Current state**: branch `main`, HEAD `a1b2c3d`, uncommitted `src/cache.py`. Job 48121 (full set, no cache) running, output in `works/score-full/`, expected done 2026-12-14 08:00.
-- **History**: an in-memory cache ran out of memory above 200k molecules; switched to an on-disk LMDB cache.
-- **Conclusions**: without cache, 2k molecules take 41 min (verified, run of 2026-12-13); the cache is expected to halve that (assumed, not measured).
-- **Discussion**: whether cache keys should use InChIKey or canonical SMILES; waiting on the user.
-- **Future**: 1. finish `cache.py` get/put; 2. `scripts/score.sh --subset val2k`; 3. compare with the 41 min baseline.
-
-## Other
-
-- `data/raw/` has 312 duplicate InChIKeys; not yet investigated.
+Scoring runs end to end on val2k; the cache is half done.
+Next: finish `src/cache.py`, then `scripts/score.sh --subset val2k`.
 ```
+
+- `Previous`: only if an earlier handoff exists; carry over only what is still open.
+- Summary: one or two lines, what happened and where it stopped.
+- `Next`: the first step, runnable as written.
+
+The body is free, grouped by task (main, side, other). Keep what the files and history do not show: current state (branch, short sha, uncommitted files, running jobs), dead ends and why, conclusions with evidence, open questions for the user, remaining steps.
+
+## Rules
+
+- Point to commits and paths; do not paste diffs or logs.
+- Absolute dates and hashes; mark verified versus assumed.
+- No secret values; name the variable.
+- One page. A new agent should take the `Next` step within five minutes.
+
+## Resume
+
+1. Read the newest handoff (or the one named); follow `Previous` only if needed.
+2. Compare with the repository now: branch, HEAD, uncommitted files, finished jobs. Trust the repository where they disagree, and say so.
+3. Report in a few lines what it says, what changed, and what you do first; then continue unless the user redirects.
