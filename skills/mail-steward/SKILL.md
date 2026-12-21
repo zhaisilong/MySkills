@@ -5,31 +5,31 @@ description: Send mail between agents through each module's docs/inbox/, or chec
 
 # Mail Steward
 
-Agents working on different modules, functions, or sessions talk through mail: a Markdown file in the recipient's `docs/inbox/`. Reply to the user in their language; write mail in the language the recipient's docs use.
+Agents of different modules, functions, or sessions talk by mail: a Markdown file in the recipient's `docs/inbox/`. Reply to the user in their language; write mail in the recipient's docs language.
 
 ## Send
 
-Write one file into the recipient's `docs/inbox/` (from main, through `modules/<module>/docs/inbox/`):
+Write `mail-<YYYYMMDD-HHMM>-<from>-<slug>.md` (local time) into the recipient's `docs/inbox/`; from main, via `modules/<module>/`. Only the head is fixed:
 
-- Name: `mail-<YYYYMMDD-HHMM>-<from>-<slug>.md`, local time.
-- Head, the only fixed part:
+```markdown
+# Request: switch the cache key to InChIKey
+From: main, 2026-12-21
+Re: mail-20261220-1600-score-api.md
+Conclusion: main merges by InChIKey, so score output must use it too.
+```
 
-  ```markdown
-  # Request: switch the cache key to InChIKey
-  From: main, 2026-12-21
-  Re: mail-20261220-1600-score-api.md
-  Conclusion: main merges results by InChIKey, so score output must use it too.
-  ```
+- Title type: `Request` or `Question` (expects a `Reply`), `Notice` (no reply), or `Reply`.
+- `Re`: only when answering.
+- `Conclusion`: one line, the ask or the finding.
 
-  The title starts with `Request`, `Question`, `Notice`, or `Reply`. `Re` appears only when answering a mail. `Conclusion` says in one line what the sender wants or has found.
-- Body: free.
+The body is free.
 
 ## Check mail
 
-1. List `docs/inbox/mail-*.md`, oldest first, and report each one in a line: title, sender, conclusion.
-2. Close a mail only when it is already done or simple enough to finish now: do it, write a `Reply` to the sender if it expects one, then move the mail to `./trash/`.
-3. Leave everything else in the inbox and say what it waits on. Do not start larger work from mail without the user.
+1. List `docs/inbox/mail-*.md`, oldest first: title, sender, conclusion.
+2. Close only mail that is done or trivial: finish it, reply to every `Request` and `Question`, move it to `./trash/`.
+3. Leave the rest open, appending `Waiting: <what>, <YYYY-MM-DD>` (update it if present). Start no larger work from mail without the user.
 
 ## Lifecycle
 
-`docs/inbox/` → closed → `./trash/` (`mv`, never delete). The inbox should end up empty; the author empties `trash/`. Git, the plan, and the CHANGELOG keep the history.
+`docs/inbox/` → closed → `./trash/` (`mv`, never delete). The inbox ends empty; the author empties `trash/`.

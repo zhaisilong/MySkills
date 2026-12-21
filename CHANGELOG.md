@@ -4,7 +4,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 
 ## v1.10.0 - Unreleased
 
-- Added: mail-steward lets agents of different modules, functions, or sessions send mail through each module's `docs/inbox/`. A mail has a fixed head (typed title, sender, optional `Re`, one-line conclusion) and a free body. Checking mail reports every mail, closes only those already done or simple enough to finish at once, moves closed mail to `trash/`, and leaves the rest open.
+- Added: mail-steward lets agents of different modules, functions, or sessions send mail through each module's `docs/inbox/`. A mail has a fixed head (typed title, sender, optional `Re`, one-line conclusion) and a free body. Requests and questions expect a reply; notices do not. Checking mail reports every mail, closes only those already done or simple enough to finish at once, moves closed mail to `trash/`, and marks the rest with a `Waiting` line.
 - Changed: version-steward lets the agent edit and commit dev and patch versions without prior approval when version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected; otherwise it reports and waits. Minor and major still need the author, the agent never changes or invents a dev target, tags, release-branch pushes, and releases stay with the author, and each automatic bump is reported in one line (from, to, why).
 - Changed: the personal AGENTS layer and change-steward follow the same rule for dev and patch bumps.
 
