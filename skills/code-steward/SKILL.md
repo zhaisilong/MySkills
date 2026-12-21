@@ -1,41 +1,47 @@
 ---
 name: code-steward
-description: Review code and tests without executing them. Use for code quality audits, PR reviews, or checking an agent’s changes. Excludes commit preparation, applying fixes, running tests, and security-only audits.
+description: Review code and tests without running them - a repository, a directory, a PR or commit range, or pasted code - and list numbered findings in three tiers with location and fix. Use when the user says review, audit, check code quality, check a PR, or check what an agent changed. Not for commit preparation (change-steward), applying fixes, running tests, or security-only audits.
 ---
 
 # Code Steward
 
-Help the reader decide what is worth changing and why. Let the user's question, the purpose of the code, and the consequences of getting it wrong guide the review.
+Help the reader decide what is worth changing and why. Reply in the conversation, in the user's language; write no files unless asked.
 
-## Scope and boundaries
+## Scope
 
-Follow the requested scope. For a local project, assume the current working tree unless the user names another revision. For a change, establish the baseline and distinguish what the change introduces, worsens, or newly depends on from unrelated pre-existing issues.
+Review what the user names; for a local project, the current working tree. For a change, set the baseline and separate what the change introduces, worsens, or newly depends on from unrelated pre-existing issues.
 
-Keep the review read-only. Preserve the checkout and local changes. Do not install project dependencies, build or run the project or its tests, or publish comments. Use static analysis at your discretion only if it leaves the checkout untouched and cannot execute project code, including through plugins or configuration.
+Read-only: keep the checkout and local changes; do not install dependencies, build, run the project or its tests, or post comments. Static analysis is optional: install tools outside the repository (`uvx`, `pipx`, `npx` in a temp folder), use only declarative configs (TOML, YAML, JSON, INI), and skip executable configs and plugins (`conftest.py`, `eslint.config.js`, pylint `load-plugins`); say so in the scope line.
 
 ## Review
 
-Choose your approach and adjust it as you learn where the risks lie.
-
-Give particular attention to design and redundancy. Consider style, correctness, and efficiency in light of how the code is used and maintained. Here are a few possible starting points.
-
-- Where does a small change require surprising effort across the project?
-- Which assumptions matter most to the validity of the results?
-- What would the tests still let through if the implementation changed?
-- At the scale this project actually handles, where does the work go?
-
-Give test code the same scrutiny as production code.
+Spend effort in this order: design and redundancy, style, correctness, efficiency. Review tests with the same strictness. For research and ML code, also check data leakage, random seeds, metric definitions, and whether the implementation matches the claimed method.
 
 ## Evidence
 
-Consider why the author might have made a choice that looks questionable. What evidence would change your mind? Look for it in the code. Weigh the benefit of a proposed change against what it might cost or break.
+- Tool output and first impressions are leads; confirm every finding in the code.
+- Nothing runs, so costs and timings are estimates: mark them `estimated` and say how to measure.
+- List important suspicions you checked and cleared in one closing line.
 
-Distinguish what the code establishes from what depends on assumptions or measurement. Say what would resolve material uncertainty. Leave out unsupported suspicions.
+## Tiers
+
+- **P1 · Must fix**: breaks, gives wrong results, or wastes work that grows with scale.
+- **P2 · Should fix**: clearly simpler, more consistent, or faster; not urgent or has a trade-off.
+- **P3 · Watch**: needs measurement to judge, or a trade-off rather than right versus wrong.
+
+When unsure, go one tier lower and say what evidence would raise it.
 
 ## Report
 
-Use the user's language and preferred format. Briefly identify what you reviewed, including any sampling or important gaps.
+Only the head of the report and of each finding is fixed:
 
-By default, group findings by impact under **P1 · Must fix**, **P2 · Should fix**, and **P3 · Watch**. Number them within each tier (`P1-1`, `P1-2`, `P2-1`) so the reader can refer to each one independently. Keep unrelated pre-existing findings separate when reviewing a change.
+```markdown
+Scope: working tree vs main (a1b2c3d); src/ and tests/; sampled 3 of 12 adapters.
 
-Give enough detail to locate each issue, understand the evidence and consequences, and act on a suggested fix. Group repeated instances while preserving their locations. Include all supported findings. If nothing warrants a change, say so.
+**P1-1 Cache is written but never read** - `src/score.py:88`
+```
+
+- `Scope`: what was reviewed, against which revision, what was sampled or skipped.
+- Findings: numbered per tier (`P1-1`, `P2-1`); one-line conclusion, then location. Pre-existing issues in a change review go last as `E-1`, `E-2`.
+
+The body of each finding is free: evidence, consequence, and a fix concrete enough to hand to someone else. Merge repeats into one finding and keep every location. Include every supported finding; if nothing warrants a change, say so.

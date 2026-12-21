@@ -8,6 +8,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Changed: version-steward lets the agent edit and commit dev and patch versions without prior approval when version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected; otherwise it reports and waits. Minor and major still need the author, the agent never changes or invents a dev target, tags, release-branch pushes, and releases stay with the author, and each automatic bump is reported in one line (from, to, why).
 - Changed: the personal AGENTS layer and change-steward follow the same rule for dev and patch bumps.
 - Changed: handoff-steward is about half as long. A handoff fixes only its head (`Previous` when an earlier handoff exists, a one- or two-line summary, and one runnable `Next` step); the body is free, grouped by task. The per-task theme list, per-task Future, and full example are gone.
+- Changed: code-steward fixes its report format: a `Scope` line, then findings numbered per tier (`P1-1`) with a one-line conclusion and location, and pre-existing issues in a change review as `E-1`; the body of each finding is free. Each tier has a one-line definition (unsure goes one tier lower), every finding is confirmed in the code, unmeasured costs are marked `estimated`, cleared suspicions get one closing line, research and ML code gets leakage, seed, metric, and method checks, and static analysis stays outside the repository with declarative configs only.
 
 ## v1.9.1 - 2026-12-17
 
