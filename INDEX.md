@@ -25,3 +25,7 @@
 ## Documentation
 
 - [doc-steward](skills/doc-steward/SKILL.md): tidy a project's docs as one system: give each page a clear role, compress by merging, condensing, and dropping stale content, clear the inbox, keep docs consistent with the code, and execute after the plan is confirmed.
+
+## Communication
+
+- [mail-steward](skills/mail-steward/SKILL.md): draft, reply to, or polish an email so it is short, leads with the ask, and is ready to paste; never sends, and marks missing facts as placeholders.
