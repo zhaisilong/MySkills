@@ -16,4 +16,4 @@
 
 ## Key trade-offs
 
-<!-- Conclusions only; link the reasons to DECISIONS.md entries. -->
+<!-- Each conclusion with a one-line reason, stated here. Do not link to DECISIONS.md entries; they are removed once settled. -->

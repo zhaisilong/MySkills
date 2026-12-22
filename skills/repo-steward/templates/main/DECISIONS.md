@@ -1,6 +1,6 @@
 # Decisions
 
-Why things changed, newest first. Once a decision settles, fold its conclusion into ARCHITECTURE or other docs and remove it from here.
+Decisions not yet folded into the docs, newest first. Once one settles, move its conclusion and a one-line reason into ARCHITECTURE or another doc and remove it from here; Git keeps the full entry.
 
 <!--
 ## YYYY-MM-DD Title
