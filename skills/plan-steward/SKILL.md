@@ -18,6 +18,7 @@ Keep one short plan the author can steer item by item. Reply in the user's langu
 - **Future only.** The plan holds what is still to do. Finished work leaves it; Git and the CHANGELOG keep the history.
 - **Phases** have a goal and a done-when line, not detailed steps. **Items** say what changes and how to check it.
 - **Ids, not versions.** Phases are `P1`, `P2`, ...; items are `P1.1`, `P1.2`, .... Ids are never reused or renumbered, so "move `P2.3` into `P1`" stays unambiguous. Version numbers are decided when work is checked out, not while planning.
+- **Ids for the sequence only.** Long-range directions (`v1.x`, `v2.x`) and standalone plans outside the phase sequence get a plain title and no id, under Later; they get ids only when they join the sequence.
 - Questions only the author can answer go under Open questions, with a recommendation.
 
 ## Modes
@@ -39,6 +40,11 @@ Done when: the 2k validation set scores in under 20 min (baseline 41 min).
 
 - [ ] P2.1 On-disk cache keyed by InChIKey (`src/cache.py`). Check: second run under 5 min.
 - [ ] P2.2 Parallel batches (`src/score.py`). Check: `scripts/score.sh --subset val2k`.
+
+## Later
+
+- v1.x: stable scoring API and output schema.
+- Benchmark against docking baselines on the PDBbind core set.
 
 ## Open questions
 
