@@ -30,7 +30,7 @@ main/
   ARCHITECTURE.md    how modules fit together
   NOMENCLATURE.md    project-wide terms and identifier rules
   CHANGELOG.md       what changed
-  DECISIONS.md       why it changed, until folded into the docs
+  DECISIONS.md       choices with a rejected alternative, until folded into the docs
   modules.tsv        module list: name, repo, role, depends_on, provides
   modules/           symlinks to local module checkouts, not committed
   agents/family.md   family layer source for AGENTS.md

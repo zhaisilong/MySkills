@@ -1,6 +1,6 @@
 ---
 name: change-steward
-description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG and DECISIONS, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, or asks whether changes are ready to commit. Not for choosing version numbers (version-steward), session handoffs, or editing docs other than CHANGELOG and DECISIONS.
+description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG, record a decision when there is one, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, or asks whether changes are ready to commit. Not for choosing version numbers (version-steward), session handoffs, or editing docs other than CHANGELOG and DECISIONS.
 ---
 
 # Change Steward
@@ -24,12 +24,12 @@ Decide whether finished work is ready to commit or push, then do it within the a
 
    Hits are leads: check each one; a real or uncertain secret blocks the commit. Also keep out `.env`, keys and certificates, files over 10 MB, datasets, model weights, notebooks with outputs, and the contents of `tmp/`, `trash/`, `works/`, `modules/` (except `.gitkeep`).
 3. **Project rules.** Report diff lines that likely break AGENTS.md, with file and line; the user decides.
-4. **Consistency.** CHANGELOG, DECISIONS, version (per version-steward), tests, and diff describe the same change. Say which checks were not run. Report mismatches in other docs without editing them.
+4. **Consistency.** CHANGELOG, version (per version-steward), tests, and diff describe the same change, and so does a new DECISIONS entry if there is one; having none is normal. Say which checks were not run. Report mismatches in other docs without editing them.
 
 ## Records
 
 - `CHANGELOG.md`: user-visible changes, newest first, behavior and impact rather than implementation. Keep the existing format; otherwise `## vX.Y.Z - YYYY-MM-DD` with `Added`, `Changed`, `Fixed`, `Removed` entries. A target not yet released is headed `Unreleased`.
-- `DECISIONS.md`: when the change settles a choice (dropping a feature, picking an option, changing an interface or naming rule), draft an entry, add it once the user confirms, and commit it with the code. Newest first, `## YYYY-MM-DD Title` with `Context`, `Decision`, `Rejected`, `Impact`. Do not rewrite old entries; doc-steward folds settled ones into the docs.
+- `DECISIONS.md`: most changes add nothing here. Draft an entry only when all three hold: a real alternative was weighed and rejected; the choice constrains later work or is costly to reverse; and the code and CHANGELOG do not show the reason. The kind of change never qualifies by itself: a removal, rename, interface change, fix, or refactor that users see goes in the CHANGELOG. If `Rejected` would be empty or made up, there is no entry. Add an entry once the user confirms, and commit it with the code. Newest first, `## YYYY-MM-DD Title` with `Context`, `Decision`, `Rejected`, `Impact`. Do not rewrite old entries; doc-steward folds settled ones into the docs.
 
 ## Verdict
 
