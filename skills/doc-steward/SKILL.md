@@ -19,7 +19,7 @@ Make a project's docs work as one system: a reader finds each answer in one obvi
 Read the docs as a whole before judging any page. Aim for:
 
 - **Clear roles.** Each page has one purpose its name states, and together the pages cover what readers need without overlap. Typical roles: front page (README), how it works (ARCHITECTURE), terms (NOMENCLATURE), tasks (docs/guide), plans (docs/plan), unsorted material (docs/inbox). A project may name them differently.
-- **One home per fact.** Everywhere else links to it. Settled decisions move out of DECISIONS into the doc they shape, as the conclusion plus a one-line reason; nothing links to a DECISIONS entry.
+- **One home per fact.** Everywhere else links to it. A decision is settled once the code follows it and no one is reconsidering it; it then moves out of DECISIONS into the doc it shapes, as the conclusion plus a one-line reason. Entries that rejected no real alternative, constrain nothing later, or were replaced by a newer one are dropped. Nothing links to a DECISIONS entry.
 - **The present tense.** Docs describe what is true now; history belongs to Git and the CHANGELOG, which, with LICENSE, AGENTS.md, and generated docs, you leave as they are.
 - **Agreement with the code.** Commands, paths, options, config keys, and names in the docs exist in the code. Check by reading, not running; mark what you cannot confirm as inferred.
 - **An empty inbox.** docs/inbox holds material waiting to be sorted, not an archive. Once an item is folded into the docs or no longer needed, delete it.

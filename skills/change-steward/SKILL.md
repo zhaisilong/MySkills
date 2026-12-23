@@ -29,7 +29,11 @@ Decide whether finished work is ready to commit or push, then do it within the a
 ## Records
 
 - `CHANGELOG.md`: user-visible changes, newest first, behavior and impact rather than implementation. Keep the existing format; otherwise `## vX.Y.Z - YYYY-MM-DD` with `Added`, `Changed`, `Fixed`, `Removed` entries. A target not yet released is headed `Unreleased`.
-- `DECISIONS.md`: most changes add nothing here. Draft an entry only when all three hold: a real alternative was weighed and rejected; the choice constrains later work or is costly to reverse; and the code and CHANGELOG do not show the reason. The kind of change never qualifies by itself: a removal, rename, interface change, fix, or refactor that users see goes in the CHANGELOG. If `Rejected` would be empty or made up, there is no entry. Add an entry once the user confirms, and commit it with the code. Newest first, `## YYYY-MM-DD Title` with `Context`, `Decision`, `Rejected`, `Impact`. Do not rewrite old entries; doc-steward folds settled ones into the docs.
+- `DECISIONS.md`: keeps a choice from being undone by someone who does not know why it was made. Most changes add nothing.
+  - **When.** Draft an entry only when all three hold: a real alternative was weighed and rejected; the choice constrains later work or is costly to reverse; and the code and CHANGELOG do not show the reason. A removal, rename, interface change, fix, or refactor does not qualify by its kind.
+  - **What.** Newest first, `## YYYY-MM-DD Title`, then one line each: `Context` (what forced the choice), `Decision`, `Rejected` (the alternative and why it lost), `Impact` (what later work must respect). If `Rejected` would be empty or made up, there is no entry.
+  - **How.** Show the draft in the report, add it once the user confirms, and commit it with the code. A commit the agent may make alone does not wait for it; the entry follows in a later commit.
+  - **After.** Do not rewrite old entries. A reversal is a new entry that names the one it replaces; doc-steward folds settled ones into the docs.
 
 ## Verdict
 
