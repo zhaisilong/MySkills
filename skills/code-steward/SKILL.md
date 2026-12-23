@@ -13,9 +13,21 @@ Review what the user names; for a local project, the current working tree. For a
 
 Read-only: keep the checkout and local changes; do not install dependencies, build, run the project or its tests, or post comments. Static analysis is optional: install tools outside the repository (`uvx`, `pipx`, `npx` in a temp folder), use only declarative configs (TOML, YAML, JSON, INI), and skip executable configs and plugins (`conftest.py`, `eslint.config.js`, pylint `load-plugins`); say so in the scope line.
 
+## Principles
+
+Capable authors, human or AI, rarely fail on a single line; they fail on the whole. Judge the code by:
+
+- **Belonging.** Good code reads as if the project had always had it. A second way to do what the project already does is a flaw even when it is the better way; replace the first or follow it.
+- **Economy.** Every line, option, and layer answers a need that exists today. The best change often deletes. An abstraction earns its place by hiding a decision, not by saving lines; a little repetition costs less than the wrong abstraction.
+- **One truth.** Each fact, rule, and default lives in one place, and what changes together sits together. If a small change must be made in many places, the design is wrong, not the change.
+- **Candor.** Names and structure say what the code does, and comments say why. Code admits what it does not know: a loud failure beats a plausible wrong result, so a silent fallback or swallowed error is worse than a crash.
+- **Proof.** A test is worth the bugs it would catch. Ask what could break while every test still passes.
+
+These are a lens, not a checklist. A broken principle is a finding only when you can name what it costs in this code. When two pull apart, prefer trustworthy results, then clarity, then brevity, then speed. Before calling a choice wrong, look for the reason someone would have made it.
+
 ## Review
 
-Spend effort in this order: design and redundancy, style, correctness, efficiency. Review tests with the same strictness. For research and ML code, also check data leakage, random seeds, metric definitions, and whether the implementation matches the claimed method.
+Spend effort in this order: design and redundancy, style (the project's conventions before general ones), correctness, efficiency. Review tests with the same strictness. For research and ML code, also check data leakage, random seeds, metric definitions, and whether the implementation matches the claimed method.
 
 ## Evidence
 

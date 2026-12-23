@@ -6,7 +6,7 @@
 
 ## Code review
 
-- [code-steward](skills/code-steward/SKILL.md) reviews code and tests without running them, ranks findings by impact, and suggests fixes.
+- [code-steward](skills/code-steward/SKILL.md) reviews code and tests without running them, judges them by five principles (belonging, economy, one truth, candor, proof), ranks findings by impact, and suggests fixes.
 
 ## Git and repository upkeep
 
