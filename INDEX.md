@@ -16,7 +16,7 @@
 
 ## Planning
 
-- [plan-steward](skills/plan-steward/SKILL.md): keep the plan in one file, `docs/plan.md`: write a new plan, adjust it, check out a finished phase, or clear checked-out phases; phases and items carry ids, and versions are decided at checkout.
+- [plan-steward](skills/plan-steward/SKILL.md): format rules for `docs/plan.md`, the single plan file for work that spans sessions: phases with a done-when line, items with a check, stable ids, and finished phases removed. Planning the current task is left to the agent's plan mode.
 
 ## Sessions
 
