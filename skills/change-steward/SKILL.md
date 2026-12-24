@@ -16,10 +16,10 @@ Decide whether finished work is ready to commit or push, then do it within the a
 ## Check
 
 1. **Scope.** Read `git status --short --branch`, the staged and unstaged diffs, relevant untracked files, and unpushed commits. The user's request sets the scope; list other dirty files and leave them out. Outside a repository, offer `git init` and a `CHANGELOG.md`, then continue as a first commit.
-2. **Safety.** Search the candidate files for secrets, printing only file and line, never the value:
+2. **Safety.** Scan the candidate files and unpushed commits for secrets with `gitleaks --redact` when it is installed. Otherwise search the files, printing only file and line, never the value:
 
    ```bash
-   grep -HnIiE '((api|access)_?-?key|secret|token|passw(or)?d)["'\'']?[[:space:]]*[:=]|PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[a-z0-9]{20}|github_pat_|hf_[a-z0-9]{20}|sk-[a-z0-9_-]{20}' <files> | cut -d: -f1,2
+   grep -HnIiE '((api|access|secret|private)[_-]?key|secret|token|passw(or)?d)["'\'']?[[:space:]]*[:=]|PRIVATE KEY|AKIA[0-9A-Z]{16}|gh[pousr]_[a-z0-9]{20}|github_pat_|hf_[a-z0-9]{20}|sk-[a-z0-9_-]{20}|xox[abprs]-[a-z0-9-]{10}|AIza[a-z0-9_-]{35}|://[^/:@[:space:]]*:[^/@[:space:]]+@' <files> | cut -d: -f1,2
    ```
 
    Hits are leads: check each one; a real or uncertain secret blocks the commit. Also keep out `.env`, keys and certificates, files over 10 MB, datasets, model weights, notebooks with outputs, and the contents of `tmp/`, `trash/`, `works/`, `modules/` (except `.gitkeep`).

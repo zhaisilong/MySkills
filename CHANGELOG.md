@@ -23,6 +23,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Fixed: version-steward says what a dev or patch commit made without asking may contain: the work the user asked for, with its tests, docs, CHANGELOG entry, and version fields, and nothing else.
 - Fixed: doc-steward leaves `mail-*.md` in `docs/inbox/` to mail-steward instead of deleting it as sorted material.
 - Fixed: handoff-steward no longer implies that a handoff file reaches another machine. `tmp/handoff/` is not in Git, so when the next session runs elsewhere it also prints the handoff in the reply and lists the work that will not travel; resuming accepts a pasted handoff and asks when there is none.
+- Fixed: the change-steward secret check also finds `SECRET_KEY`, `PRIVATE_KEY`, Slack and Google keys, and passwords inside URLs, and uses `gitleaks` when it is installed.
 
 ## v1.9.1 - 2026-12-17
 
