@@ -18,6 +18,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Fixed: change-steward no longer drafts a DECISIONS entry for ordinary changes. An entry needs a real rejected alternative, a lasting constraint or costly reversal, and a reason the code and CHANGELOG do not show; having no entry is normal, each field is one line, a reversal is a new entry that names the old one, and a commit the agent may make alone does not wait for an entry. repo-steward and its DECISIONS template say the same.
 - Changed: doc-steward defines a settled decision (the code follows it and no one is reconsidering it) and drops DECISIONS entries that rejected no real alternative, constrain nothing later, or were replaced.
 - Fixed: the change-steward secret check no longer prints the matched line when it searches a single file, matches fewer harmless names such as `tokenizer`, and recognizes GitHub, Hugging Face, and `sk-` tokens. Hits are leads to check instead of an automatic `not ready`.
+- Fixed: repo-steward's `agents.sh` no longer silently drops text written above or between the generated blocks of AGENTS.md. It refuses, lists the lines, and asks to move them below the last block; a block that is never closed is refused too.
 
 ## v1.9.1 - 2026-12-17
 

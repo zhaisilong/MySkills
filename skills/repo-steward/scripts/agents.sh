@@ -13,7 +13,8 @@ Usage: agents.sh <target> [--personal FILE] [--family FILE] [--adopt] [--check]
   --adopt          keep an existing AGENTS.md without generated layers as the project rules
   --check          write nothing; exit 1 and show the diff when AGENTS.md is out of date
 
-Sources must be committed. Only the generated blocks are rewritten; text after them is kept.
+Sources must be committed. Only the generated blocks are rewritten; text after them is kept,
+and text above or between them is refused, not dropped.
 EOF
 }
 
@@ -76,6 +77,19 @@ if has_layer family && [ -z "$family" ]; then
 fi
 if [ -f "$out" ] && ! has_layer personal && ! has_layer family && [ "$adopt" -eq 0 ]; then
   echo "Refused: $out has no generated layers; pass --adopt to keep it as the project rules" >&2; exit 1
+fi
+# Rewriting keeps only what follows the last block, so refuse text that would be lost.
+if has_layer personal || has_layer family; then
+  stray=$(awk '
+    /^<!-- BEGIN (personal|family) layer: / { if (open) pend = pend "  line " open ": block is never closed\n"; open = NR; next }
+    /^<!-- END (personal|family) layer -->$/ { open = 0; out = out pend; pend = ""; next }
+    !open && NF { pend = pend "  line " NR ": " $0 "\n" }
+    END { if (open) out = out "  line " open ": block is never closed\n"; printf "%s", out }
+  ' "$out")
+  if [ -n "$stray" ]; then
+    printf 'Refused: %s has text outside the generated blocks that would be lost; move it below the last block:\n%s\n' "$out" "$stray" >&2
+    exit 1
+  fi
 fi
 [ -n "$personal" ] || echo "Note: no personal layer source found; skipping it" >&2
 
