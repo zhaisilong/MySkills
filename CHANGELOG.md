@@ -4,7 +4,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 
 ## v1.10.0 - Unreleased
 
-- Added: mail-steward lets agents of different modules, functions, or sessions send mail through each module's `docs/inbox/`. A mail has a fixed head (typed title, sender, optional `Re`, one-line conclusion) and a free body. Requests and questions expect a reply; notices do not. Checking mail reports every mail, closes only those already done or simple enough to finish at once, moves closed mail to `trash/`, and marks the rest with a `Waiting` line.
+- Added: mail-steward lets agents of different modules, functions, or sessions send mail through each module's `docs/inbox/`. A mail has a fixed head (typed title, sender, optional `Re`, one-line conclusion) and a free body. Requests and questions expect a reply; notices do not. Checking mail reports every mail, closes only those already done or simple enough to finish at once, moves closed mail to `trash/`, and marks the rest with a `Waiting` line. Mail is left uncommitted: it is readable at once on the same machine, and elsewhere only after the user has it committed and pushed.
 - Changed: version-steward lets the agent edit and commit dev and patch versions without prior approval when version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected; otherwise it reports and waits. Minor and major still need the author, the agent never changes or invents a dev target, tags, release-branch pushes, and releases stay with the author, and each automatic bump is reported in one line (from, to, why).
 - Changed: the personal AGENTS layer and change-steward follow the same rule for dev and patch bumps.
 - Changed: the personal AGENTS layer is about a third shorter. It leaves version and interface details to version-steward, says that every commit other than a dev or patch version needs the author's approval, exempts vendored upstream repositories from the no-pins rule, and says to stop and ask when unsure.
@@ -21,6 +21,8 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Fixed: repo-steward's `agents.sh` no longer silently drops text written above or between the generated blocks of AGENTS.md. It refuses, lists the lines, and asks to move them below the last block; a block that is never closed is refused too.
 - Fixed: change-steward and the personal AGENTS layer say what holds where version-steward is not installed, such as a single-skill install or a cloud session: the agent commits nothing on its own.
 - Fixed: version-steward says what a dev or patch commit made without asking may contain: the work the user asked for, with its tests, docs, CHANGELOG entry, and version fields, and nothing else.
+- Fixed: doc-steward leaves `mail-*.md` in `docs/inbox/` to mail-steward instead of deleting it as sorted material.
+- Fixed: handoff-steward no longer implies that a handoff file reaches another machine. `tmp/handoff/` is not in Git, so when the next session runs elsewhere it also prints the handoff in the reply and lists the work that will not travel; resuming accepts a pasted handoff and asks when there is none.
 
 ## v1.9.1 - 2026-12-17
 

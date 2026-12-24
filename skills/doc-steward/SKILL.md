@@ -22,7 +22,7 @@ Read the docs as a whole before judging any page. Aim for:
 - **One home per fact.** Everywhere else links to it. A decision is settled once the code follows it and no one is reconsidering it; it then moves out of DECISIONS into the doc it shapes, as the conclusion plus a one-line reason. Entries that rejected no real alternative, constrain nothing later, or were replaced by a newer one are dropped. Nothing links to a DECISIONS entry.
 - **The present tense.** Docs describe what is true now; history belongs to Git and the CHANGELOG, which, with LICENSE, AGENTS.md, and generated docs, you leave as they are.
 - **Agreement with the code.** Commands, paths, options, config keys, and names in the docs exist in the code. Check by reading, not running; mark what you cannot confirm as inferred.
-- **An empty inbox.** docs/inbox holds material waiting to be sorted, not an archive. Once an item is folded into the docs or no longer needed, delete it.
+- **An empty inbox.** docs/inbox holds material waiting to be sorted, not an archive. Once an item is folded into the docs or no longer needed, delete it. Leave `mail-*.md` where it is: it is mail between agents, and mail-steward closes it.
 
 Find what most misleads a reader, decide where each piece of content belongs (one file may split across several homes), then propose.
 

@@ -48,7 +48,7 @@ module-x/
 
 - **main** links local module checkouts under `modules/`: `ln -s <path> modules/<module>`; search with `rg -L`.
 - **Modules stand alone.** They refer to each other by GitHub URL or name, never by relative path. The one upward reference: a module's NOMENCLATURE only adds to main's.
-- **Root files are long-lived; docs/ changes often.** README, ARCHITECTURE, NOMENCLATURE describe what is true now; CHANGELOG is the timeline; DECISIONS holds decisions only until they settle into those docs. `docs/plan.md` is the single plan file; `docs/inbox/` holds unsorted material.
+- **Root files are long-lived; docs/ changes often.** README, ARCHITECTURE, NOMENCLATURE describe what is true now; CHANGELOG is the timeline; DECISIONS holds decisions only until they settle into those docs. `docs/plan.md` is the single plan file; `docs/inbox/` holds unsorted material and mail between agents (`mail-*.md`).
 - **Scratch stays out of Git.** `tmp/` can be wiped (except `tmp/handoff/`), `trash/` holds deletions until the author empties it, `works/` holds run outputs.
 
 Scaffold only what is needed now: fill in the README's purpose with the user and leave the rest as skeletons. Add a module NOMENCLATURE or DECISIONS only when there is something to put in it.

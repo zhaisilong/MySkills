@@ -28,6 +28,10 @@ Next: finish `src/cache.py`, then `scripts/score.sh --subset val2k`.
 
 The body is free, grouped by task (main, side, other). Keep what the files and history do not show: current state (branch, short sha, uncommitted files, running jobs), dead ends and why, conclusions with evidence, open questions for the user, remaining steps.
 
+## Another machine
+
+`tmp/handoff/` is not in Git, so a handoff reaches only sessions that share this checkout. When the next session runs on another machine or in the cloud, also print the whole handoff in the reply for the user to carry over, and warn about work that will not travel: uncommitted files, stashes, unpushed commits, and local outputs.
+
 ## Rules
 
 - Point to commits and paths; do not paste diffs or logs.
@@ -37,6 +41,6 @@ The body is free, grouped by task (main, side, other). Keep what the files and h
 
 ## Resume
 
-1. Read the newest handoff (or the one named); follow `Previous` only if needed.
+1. Read the newest handoff (or the one named or pasted); if there is none, say so and ask for it instead of guessing. Follow `Previous` only if needed.
 2. Compare with the repository now: branch, HEAD, uncommitted files, finished jobs. Trust the repository where they disagree, and say so.
 3. Report in a few lines what it says, what changed, and what you do first; then continue unless the user redirects.

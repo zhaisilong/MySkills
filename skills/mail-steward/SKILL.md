@@ -9,7 +9,7 @@ Agents of different modules, functions, or sessions talk by mail: a Markdown fil
 
 ## Send
 
-Write `mail-<YYYYMMDD-HHMM>-<from>-<slug>.md` (local time) into the recipient's `docs/inbox/`; from main, via `modules/<module>/`. Only the head is fixed:
+Write `mail-<YYYYMMDD-HHMM>-<from>-<slug>.md` (local time) into the recipient's `docs/inbox/`; from main, via `modules/<module>/`; from a module, via the main checkout's `modules/` if you know where it is. If you cannot find the recipient's checkout, ask for its path. Only the head is fixed:
 
 ```markdown
 # Request: switch the cache key to InChIKey
@@ -23,6 +23,8 @@ Conclusion: main merges by InChIKey, so score output must use it too.
 - `Conclusion`: one line, the ask or the finding.
 
 The body is free.
+
+Do not commit mail; tell the user the path. An agent on the same machine can read it at once; one elsewhere sees it only after the user has it committed and pushed in the recipient's repository.
 
 ## Check mail
 
