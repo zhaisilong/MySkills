@@ -50,7 +50,7 @@ Only the head of the report and of each finding is fixed:
 ```markdown
 Scope: working tree vs main (a1b2c3d); src/ and tests/; sampled 3 of 12 adapters.
 
-**P1-1 Cache is written but never read** - `src/score.py:88`
+**P1-1 Cache is written but never read** - `src/report.py:88`
 ```
 
 - `Scope`: what was reviewed, against which revision, what was sampled or skipped.

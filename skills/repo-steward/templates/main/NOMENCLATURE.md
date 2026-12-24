@@ -14,4 +14,4 @@ One word per concept.
 
 ## Identifiers
 
-<!-- One section per kind of identifier: format, valid and invalid examples, where it is used, and the code that validates it (the code is authoritative). For example, model names `<family>_v<N>[_<variant>]`: `protein_mpnn_v1`, `protenix_v1_mini`. -->
+<!-- One section per kind of identifier: format, valid and invalid examples, where it is used, and the code that validates it (the code is authoritative). For example, model names `<family>_v<N>[_<variant>]`: `resnet_v1`, `resnet_v2_small`. -->

@@ -63,4 +63,4 @@ Otherwise change nothing; report, then wait:
 
 After approval, update the source of truth and derived fields. Name the CHANGELOG heading needed without writing it; a patch heading waits for the release.
 
-Example: released `v0.3.2`, `pyproject.toml` agrees. Adds `--subset` and renames the internal `score` column to `affinity`: minor, breaking but below v1.0.0, so changed in place. Proposed `v0.4.0`; needs your approval.
+Example: released `v0.3.2`, `pyproject.toml` agrees. Adds `--subset` and renames the internal `val` column to `value`: minor, breaking but below v1.0.0, so changed in place. Proposed `v0.4.0`; needs your approval.

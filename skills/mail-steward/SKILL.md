@@ -12,10 +12,10 @@ Agents of different modules, functions, or sessions talk by mail: a Markdown fil
 Write `mail-<YYYYMMDD-HHMM>-<from>-<slug>.md` (local time) into the recipient's `docs/inbox/`; from main, via `modules/<module>/`; from a module, via the main checkout's `modules/` if you know where it is. If you cannot find the recipient's checkout, ask for its path. Only the head is fixed:
 
 ```markdown
-# Request: switch the cache key to InChIKey
+# Request: switch the cache key to record_id
 From: main, 2026-12-21
-Re: mail-20261220-1600-score-api.md
-Conclusion: main merges by InChIKey, so score output must use it too.
+Re: mail-20261220-1600-export-api.md
+Conclusion: main merges by record_id, so export output must use it too.
 ```
 
 - Title type: `Request` or `Question` (expects a `Reply`), `Notice` (no reply), or `Reply`.

@@ -26,6 +26,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Fixed: the change-steward secret check also finds `SECRET_KEY`, `PRIVATE_KEY`, Slack and Google keys, and passwords inside URLs, and uses `gitleaks` when it is installed.
 - Fixed: `agents.sh --check` no longer reports drift when only the clone's directory name or a shallow history differs, and a rerun with unchanged text leaves the file alone. repo-steward gives the order for a new project: scaffold, commit, then generate AGENTS.md.
 - Fixed: `install.sh --list` shows links left behind by skills that were renamed or removed, and `--uninstall --all` removes them. The README says that new skills need an install after `git pull`.
+- Changed: examples in the skills and templates use domain-neutral names, so the skills read as general-purpose.
 
 ## v1.9.1 - 2026-12-17
 

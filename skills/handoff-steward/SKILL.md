@@ -18,8 +18,8 @@ Carry a session's work to the next one: **write** a handoff at the end, **resume
 
 ```markdown
 Previous: handoff-20261210-1830.md
-Scoring runs end to end on val2k; the cache is half done.
-Next: finish `src/cache.py`, then `scripts/score.sh --subset val2k`.
+The report builds end to end on the sample data; the cache is half done.
+Next: finish `src/cache.py`, then `scripts/report.sh --subset sample`.
 ```
 
 - `Previous`: only if an earlier handoff exists; carry over only what is still open.

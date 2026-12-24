@@ -23,21 +23,21 @@ How to write `docs/plan.md`: what is still to do across sessions, short enough f
 ```markdown
 # Plan
 
-Goal: score 100k molecules in under 1 h on one GPU node.
+Goal: process 100k records in under 1 h on one machine.
 Next phase: P3
 
-## P2 Batch scoring
-Done when: the 2k validation set scores in under 20 min (baseline 41 min).
+## P2 Batch processing
+Done when: the 2k sample set finishes in under 20 min (now 41 min).
 
-- [x] P2.1 On-disk cache keyed by InChIKey (`src/cache.py`). Check: second run under 5 min.
-- [ ] P2.2 Parallel batches (`src/score.py`). Check: `scripts/score.sh --subset val2k`.
+- [x] P2.1 On-disk cache keyed by record id (`src/cache.py`). Check: second run under 5 min.
+- [ ] P2.2 Parallel batches (`src/batch.py`). Check: `scripts/run.sh --subset sample`.
 
 ## Later
 
-- v1.x: stable scoring API and output schema.
-- Benchmark against docking baselines on the PDBbind core set.
+- v1.x: stable batch API and output schema.
+- Benchmark against two existing tools on a public dataset.
 
 ## Open questions
 
-- Q1 Batch size: fixed or by GPU memory? Recommend by GPU memory.
+- Q1 Batch size: fixed or by free memory? Recommend by free memory.
 ```
