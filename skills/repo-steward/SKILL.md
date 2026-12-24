@@ -71,6 +71,8 @@ AGENTS.md holds only what an agent cannot read from the code and would get wrong
 <skill dir>/scripts/agents.sh <target> [--personal FILE] [--family FILE] [--adopt] [--check]
 ```
 
-Layers are copied, not linked, because a cloud agent often sees one repository. Edit a layer at its source, commit, and rerun; only the generated blocks are rewritten. Project rules go below the last block; the script refuses to run when text sits above or between them. `--adopt` keeps a hand-written AGENTS.md as the project rules; `--check` reports drift without writing.
+Layers are copied, not linked, because a cloud agent often sees one repository. Edit a layer at its source, commit, and rerun; only the generated blocks are rewritten. Project rules go below the last block; the script refuses to run when text sits above or between them. `--adopt` keeps a hand-written AGENTS.md as the project rules; `--check` reports drift without writing; only the text counts, not the commit named in a block.
+
+Sources must be committed, so in a new project the order is: scaffold main, let the user run `git init` and commit it, then run `agents.sh` for main and each module with `--family <main>/agents/family.md`.
 
 Out of scope: language-specific files (pyproject.toml, package.json), and CLAUDE.md or other agent files. For Claude Code, the user can add a CLAUDE.md with the single line `@AGENTS.md`.

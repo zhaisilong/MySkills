@@ -110,11 +110,14 @@ trap 'rm -f "$tmp"' EXIT
   fi
 } > "$tmp"
 
+# Compare the text only: the repository name and commit in the BEGIN lines differ between
+# clones (another directory name, a shallow history) when the text is the same.
+text() { sed 's/^\(<!-- BEGIN [a-z]* layer\): .*/\1/' "$1"; }
+if [ -f "$out" ] && [ "$(text "$tmp")" = "$(text "$out")" ]; then
+  echo "Up to date: $out"
+  exit 0
+fi
 if [ "$check" -eq 1 ]; then
-  if [ -f "$out" ] && cmp -s "$tmp" "$out"; then
-    echo "Up to date: $out"
-    exit 0
-  fi
   echo "Out of date: $out (- current, + generated)"
   diff -u "$out" "$tmp" 2>/dev/null || [ -f "$out" ] || cat "$tmp"
   exit 1
