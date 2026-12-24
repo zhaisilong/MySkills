@@ -20,6 +20,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Fixed: the change-steward secret check no longer prints the matched line when it searches a single file, matches fewer harmless names such as `tokenizer`, and recognizes GitHub, Hugging Face, and `sk-` tokens. Hits are leads to check instead of an automatic `not ready`.
 - Fixed: repo-steward's `agents.sh` no longer silently drops text written above or between the generated blocks of AGENTS.md. It refuses, lists the lines, and asks to move them below the last block; a block that is never closed is refused too.
 - Fixed: change-steward and the personal AGENTS layer say what holds where version-steward is not installed, such as a single-skill install or a cloud session: the agent commits nothing on its own.
+- Fixed: version-steward says what a dev or patch commit made without asking may contain: the work the user asked for, with its tests, docs, CHANGELOG entry, and version fields, and nothing else.
 
 ## v1.9.1 - 2026-12-17
 

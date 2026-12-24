@@ -10,7 +10,7 @@ Settle what the version is, what a change means for it, who decides, and whether
 **Hard rules:**
 
 1. The author decides every minor and major target; the agent proposes and edits version fields only after approval.
-2. The agent decides dev and patch, and may edit their fields and commit without asking when all hold: version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected. Otherwise report and wait.
+2. The agent decides dev and patch, and may edit their fields and commit without asking when all hold: version sources agree, no stable or preview interface changes, and no persisted user data or result files are affected. Otherwise report and wait. Such a commit holds only the work the user asked for, with its tests, docs, CHANGELOG entry, and version fields; other dirty files stay out, and a bump never serves to get unrequested work past approval.
 3. No tags, pushes to release branches, or releases: those are the author's.
 4. A stable or preview interface is protected at any version: ask before changing it.
 
