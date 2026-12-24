@@ -14,7 +14,7 @@ git pull --ff-only   # later updates
 
 ## Install skills
 
-Skills are installed as symlinks, so `git pull` updates them with no reinstall. By default `install.sh` links them for both tools:
+Skills are installed as symlinks, so `git pull` updates them with no reinstall. After a pull that adds, renames, or removes a skill, run `scripts/install.sh --list`: install new ones by name, and remove a stale link with `--uninstall <skill>`. By default `install.sh` links them for both tools:
 
 | Tool | User-level directory | Project-level directory | Pick a skill |
 | --- | --- | --- | --- |

@@ -23,7 +23,8 @@ Usage: scripts/install.sh [--for codex|claude|both] [--project DIR | --dir DIR] 
   --dir DIR      install into exactly DIR, ignoring --for
   --all          every skill under skills/
   --update       for an existing copy: show the diff, back it up to <install dir>-backup/, then replace it with a symlink
-  --uninstall    remove symlinks that point into this repository; copies and other links are left alone
+  --uninstall    remove symlinks that point into this repository, with --all also those of
+                 skills it no longer has; copies and other links are left alone
   --list         show each skill and whether it is installed in the chosen directories
 
 Available skills:
@@ -70,6 +71,15 @@ if [ "$all" -eq 1 ] || [ "$action" = list ]; then
 fi
 [ -n "$names" ] || { usage >&2; exit 2; }
 
+# Names of links in $1 that point at skills this repository no longer has.
+stale() {
+  for link in "$1"/*; do
+    [ -L "$link" ] && [ ! -e "$link" ] || continue
+    [ "$(readlink "$link")" = "$skills_src/$(basename "$link")" ] || continue
+    basename "$link"
+  done
+}
+
 status=0
 # Paths may contain spaces: split lists on newlines only.
 IFS='
@@ -86,6 +96,9 @@ for dir in $dirs; do
       else state="-"; fi
       printf '  %-20s %s\n' "$name" "$state"
     done
+    for name in $(stale "$dir"); do
+      printf '  %-20s %s\n' "$name" "stale link: no longer in this repository"
+    done
     continue
   fi
 
@@ -94,7 +107,12 @@ for dir in $dirs; do
   dir=$(cd "$dir" && pwd -P)
   backup_dir="$dir-backup"
 
-  for name in $names; do
+  targets=$names
+  if [ "$action" = uninstall ] && [ "$all" -eq 1 ]; then
+    targets="$names
+$(stale "$dir")"
+  fi
+  for name in $targets; do
     src="$skills_src/$name"
     dest="$dir/$name"
 

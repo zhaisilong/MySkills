@@ -25,6 +25,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Fixed: handoff-steward no longer implies that a handoff file reaches another machine. `tmp/handoff/` is not in Git, so when the next session runs elsewhere it also prints the handoff in the reply and lists the work that will not travel; resuming accepts a pasted handoff and asks when there is none.
 - Fixed: the change-steward secret check also finds `SECRET_KEY`, `PRIVATE_KEY`, Slack and Google keys, and passwords inside URLs, and uses `gitleaks` when it is installed.
 - Fixed: `agents.sh --check` no longer reports drift when only the clone's directory name or a shallow history differs, and a rerun with unchanged text leaves the file alone. repo-steward gives the order for a new project: scaffold, commit, then generate AGENTS.md.
+- Fixed: `install.sh --list` shows links left behind by skills that were renamed or removed, and `--uninstall --all` removes them. The README says that new skills need an install after `git pull`.
 
 ## v1.9.1 - 2026-12-17
 
