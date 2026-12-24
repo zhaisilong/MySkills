@@ -9,7 +9,7 @@ Decide whether finished work is ready to commit or push, then do it within the a
 
 **Approval:**
 
-- Commit: version-steward decides which commits the agent may make alone. Any other needs the user's approval; a request to commit is that approval.
+- Commit: version-steward decides which commits the agent may make alone; if it is not installed, none. Any other needs the user's approval; a request to commit is that approval.
 - Push: always needs the user's approval, a few key commits at a time.
 - Never force push or revert the user's other changes.
 

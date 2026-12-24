@@ -19,6 +19,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Changed: doc-steward defines a settled decision (the code follows it and no one is reconsidering it) and drops DECISIONS entries that rejected no real alternative, constrain nothing later, or were replaced.
 - Fixed: the change-steward secret check no longer prints the matched line when it searches a single file, matches fewer harmless names such as `tokenizer`, and recognizes GitHub, Hugging Face, and `sk-` tokens. Hits are leads to check instead of an automatic `not ready`.
 - Fixed: repo-steward's `agents.sh` no longer silently drops text written above or between the generated blocks of AGENTS.md. It refuses, lists the lines, and asks to move them below the last block; a block that is never closed is refused too.
+- Fixed: change-steward and the personal AGENTS layer say what holds where version-steward is not installed, such as a single-skill install or a cloud session: the agent commits nothing on its own.
 
 ## v1.9.1 - 2026-12-17
 
