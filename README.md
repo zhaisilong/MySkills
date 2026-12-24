@@ -45,6 +45,8 @@ Restart the tool if a newly installed skill is not listed. If a skill disappears
 - Everything in this repository is written in English.
 - When adding a skill or changing what one is for, update the [skill index](INDEX.md) and the [changelog](CHANGELOG.md) in the same commit.
 - Changelog headings use `## vX.Y.Z - YYYY-MM-DD`, newest first.
+- The version lives in the changelog, the only source of truth here: the latest dated heading is released, and an `Unreleased` one is the target. Dev numbers (`v1.10.0.dev3`) appear only at the end of commit subjects. `main` carries development, so a pull may include unreleased changes.
+- After changing a script, a skill's name, or the index, run `tests/run.sh`.
 
 ## License
 
