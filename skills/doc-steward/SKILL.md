@@ -5,7 +5,7 @@ description: Tidy a project's documentation as one system - decide what each pag
 
 # Doc Steward
 
-Make a project's docs work as one system: a reader finds each answer in one obvious place, and what they read is true of the code today. Reply in the user's language; keep each document in its own language unless asked otherwise.
+Make a project's docs work as one system: a reader finds each answer in one obvious place, and what they read is true of the code today. Reply in the user's language; write new pages in English, and translate an existing one only when asked. When merging pages in different languages, propose the language in the plan.
 
 **Hard rules:**
 

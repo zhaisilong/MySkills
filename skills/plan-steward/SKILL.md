@@ -5,7 +5,7 @@ description: Format rules for docs/plan.md, a project's single long-lived plan f
 
 # Plan Steward
 
-How to write `docs/plan.md`: what is still to do across sessions, short enough for the author to steer item by item. Working out how to do one task belongs to the agent's plan mode. Write in the language the project's docs use.
+How to write `docs/plan.md`: what is still to do across sessions, short enough for the author to steer item by item. Working out how to do one task belongs to the agent's plan mode. Reply in the user's language; write the plan in English, but keep a plan that is already in another language in it.
 
 ## Rules
 

@@ -5,7 +5,7 @@ description: Write a handoff for the current session into tmp/handoff/ so the ne
 
 # Handoff Steward
 
-Carry a session's work to the next one: **write** a handoff at the end, **resume** from the latest at the start. Write in the user's language.
+Carry a session's work to the next one: **write** a handoff at the end, **resume** from the latest at the start. Reply in the user's language; write the handoff in English.
 
 ## Where
 

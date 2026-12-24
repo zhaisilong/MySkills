@@ -5,7 +5,7 @@ description: Prepare Git changes before a commit or push - scope the change, che
 
 # Change Steward
 
-Decide whether finished work is ready to commit or push, then do it within the approvals below. Reply in the user's language; write CHANGELOG and DECISIONS in the language the project uses.
+Decide whether finished work is ready to commit or push, then do it within the approvals below. Reply in the user's language; write commit messages, CHANGELOG, and DECISIONS in English, but keep a file that is already in another language in it.
 
 **Approval:**
 

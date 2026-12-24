@@ -8,5 +8,6 @@ These hold in every project; a lower layer overrides one only by naming it.
 - When unsure, stop and ask; never report an unverified result as success.
 - Write code as if the project had always had it: reuse before adding, delete before abstracting, and fail loudly instead of guessing a fallback.
 - Validate what crosses a trust boundary; do not re-check what stays inside.
+- Reply in the user's language; write files and commit messages in English. A file already in another language stays in it until the author asks for a translation.
 - Plans live only in `docs/plan.md`.
 - Before v1.0.0, keep only `main` on the remote (if a tool forces another branch, say so and let the author merge) and add no CI; run checks locally.

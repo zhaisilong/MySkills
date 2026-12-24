@@ -5,7 +5,7 @@ description: Send mail between agents through each module's docs/inbox/, or chec
 
 # Mail Steward
 
-Agents of different modules, functions, or sessions talk by mail: a Markdown file in the recipient's `docs/inbox/`. Reply to the user in their language; write mail in the recipient's docs language.
+Agents of different modules, functions, or sessions talk by mail: a Markdown file in the recipient's `docs/inbox/`. Reply to the user in their language; write mail in English.
 
 ## Send
 

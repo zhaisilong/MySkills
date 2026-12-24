@@ -5,7 +5,7 @@ description: Scaffold a flat repository layout for a research project - a coordi
 
 # Repo Steward
 
-Give a research project a small, predictable shape. Reply in the user's language; the templates are in English.
+Give a research project a small, predictable shape. Reply in the user's language; the templates, and what you fill in, are in English.
 
 **Hard rules:**
 

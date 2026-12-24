@@ -29,6 +29,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Changed: examples in the skills and templates use domain-neutral names, so the skills read as general-purpose.
 - Added: `tests/run.sh` checks `install.sh`, `agents.sh`, `scaffold.sh`, the change-steward secret pattern, and that every skill's name matches its directory and is listed in the index.
 - Changed: the README says where this repository's version lives and that `main` may carry unreleased changes.
+- Changed: skills write files and commit messages in English instead of following the project's language, and still reply in the user's language. A file already in another language stays in it until the user asks for a translation. The personal AGENTS layer carries the same rule, so it holds when no skill is triggered.
 
 ## v1.9.1 - 2026-12-17
 
