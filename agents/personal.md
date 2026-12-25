@@ -12,3 +12,4 @@ These hold in every project; a lower layer overrides one only by naming it.
 - Plans live only in `docs/plan.md`.
 - Before debugging, search `docs/debugging.md` if it exists. After a bug that was hard to find and could mislead again, add it there: the symptom as heading, then `Cause`, `Fix`, `Check`, `Seen`.
 - Before v1.0.0, keep only `main` on the remote (if a tool forces another branch, say so and let the author merge) and add no CI; run checks locally.
+- When the author has to repeat a correction, or a rule here proves wrong or no longer needed, propose a change to it: one line, in the narrowest layer that fits, deleting before adding. Never change these rules without approval, and edit a generated layer only at its source.

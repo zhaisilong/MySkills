@@ -31,6 +31,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Changed: the README says where this repository's version lives and that `main` may carry unreleased changes.
 - Changed: skills write files and commit messages in English instead of following the project's language, and still reply in the user's language. A file already in another language stays in it until the user asks for a translation. The personal AGENTS layer carries the same rule, so it holds when no skill is triggered.
 - Added: `docs/debugging.md`, a file for bugs that were hard to find and could mislead again, listed by symptom with cause, fix, check, and when it was seen. It is created with its first entry, not scaffolded. The personal AGENTS layer tells agents to search it before debugging, change-steward adds entries with the fix, handoff-steward points lasting causes to it, doc-steward drops entries that can no longer happen, and code-steward looks there before calling a choice wrong.
+- Added: the personal AGENTS layer says how its rules are kept up. When the author repeats a correction, or a rule proves wrong or unneeded, the agent proposes a one-line change and waits for approval; generated layers change only at their source.
 
 ## v1.9.1 - 2026-12-17
 
