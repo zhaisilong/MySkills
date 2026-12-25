@@ -10,4 +10,5 @@ These hold in every project; a lower layer overrides one only by naming it.
 - Validate what crosses a trust boundary; do not re-check what stays inside.
 - Reply in the user's language; write files and commit messages in English. A file already in another language stays in it until the author asks for a translation.
 - Plans live only in `docs/plan.md`.
+- Before debugging, search `docs/debugging.md` if it exists. After a bug that was hard to find and could mislead again, add it there: the symptom as heading, then `Cause`, `Fix`, `Check`, `Seen`.
 - Before v1.0.0, keep only `main` on the remote (if a tool forces another branch, say so and let the author merge) and add no CI; run checks locally.

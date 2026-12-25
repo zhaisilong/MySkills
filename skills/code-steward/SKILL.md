@@ -23,7 +23,7 @@ Capable authors, human or AI, rarely fail on a single line; they fail on the who
 - **Candor.** Names and structure say what the code does, and comments say why. Code admits what it does not know: a loud failure beats a plausible wrong result, so a silent fallback or swallowed error is worse than a crash.
 - **Proof.** A test is worth the bugs it would catch. Ask what could break while every test still passes.
 
-These are a lens, not a checklist. A broken principle is a finding only when you can name what it costs in this code. When two pull apart, prefer trustworthy results, then clarity, then brevity, then speed. Before calling a choice wrong, look for the reason someone would have made it.
+These are a lens, not a checklist. A broken principle is a finding only when you can name what it costs in this code. When two pull apart, prefer trustworthy results, then clarity, then brevity, then speed. Before calling a choice wrong, look for the reason someone would have made it; DECISIONS.md and `docs/debugging.md` may hold it.
 
 ## Review
 

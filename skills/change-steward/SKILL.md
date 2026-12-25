@@ -1,11 +1,11 @@
 ---
 name: change-steward
-description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG, record a decision when there is one, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, or asks whether changes are ready to commit. Not for choosing version numbers (version-steward), session handoffs, or editing docs other than CHANGELOG and DECISIONS.
+description: Prepare Git changes before a commit or push - scope the change, check for secrets and large files, update CHANGELOG, record a decision or a hard-found bug when there is one, and decide whether it is ready to commit or push. Also for the first commit of a new project. Use when the user says commit, push, or asks whether changes are ready to commit. Not for choosing version numbers (version-steward), session handoffs, or editing docs other than CHANGELOG, DECISIONS, and docs/debugging.md.
 ---
 
 # Change Steward
 
-Decide whether finished work is ready to commit or push, then do it within the approvals below. Reply in the user's language; write commit messages, CHANGELOG, and DECISIONS in English, but keep a file that is already in another language in it.
+Decide whether finished work is ready to commit or push, then do it within the approvals below. Reply in the user's language; write commit messages, CHANGELOG, DECISIONS, and debugging entries in English, but keep a file that is already in another language in it.
 
 **Approval:**
 
@@ -34,6 +34,10 @@ Decide whether finished work is ready to commit or push, then do it within the a
   - **What.** Newest first, `## YYYY-MM-DD Title`, then one line each: `Context` (what forced the choice), `Decision`, `Rejected` (the alternative and why it lost), `Impact` (what later work must respect). If `Rejected` would be empty or made up, there is no entry.
   - **How.** Show the draft in the report, add it once the user confirms, and commit it with the code. A commit the agent may make alone does not wait for it; the entry follows in a later commit.
   - **After.** Do not rewrite old entries. A reversal is a new entry that names the one it replaces; doc-steward folds settled ones into the docs.
+- `docs/debugging.md`: saves the next person from finding the same cause twice. Most fixes add nothing.
+  - **When.** Add an entry only when all three hold: the cause was hard to find; it may come back or mislead someone again; and the code, its comments, and its tests do not show it. Create the file with its first entry.
+  - **What.** Newest first, the symptom as it appears to whoever hits it as `## heading`, then one line each: `Cause`, `Fix` (or workaround), `Check` (how to tell it is this one), `Seen` (date and short sha). Mark a cause that is not confirmed.
+  - **How.** Commit it with the fix; it needs no separate confirmation. An unfixed bug is an item in `docs/plan.md`, and a limitation users will hit goes in the README.
 
 ## Verdict
 
