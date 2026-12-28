@@ -26,7 +26,7 @@ Next: finish `src/cache.py`, then `scripts/report.sh --subset sample`.
 - Summary: one or two lines, what happened and where it stopped.
 - `Next`: the first step, runnable as written.
 
-The body is free, grouped by task (main, side, other). Keep what the files and history do not show: current state (branch, short sha, uncommitted files, running jobs), dead ends and why, conclusions with evidence, open questions for the user, remaining steps. A cause worth knowing after this task is done belongs in `docs/debugging.md`, and an idea worth keeping but not approved belongs in `docs/future.md`. List adding either as a remaining step.
+The body is free, grouped by task (main, side, other). Keep what the files and history do not show: current state (branch, short sha, uncommitted files, running jobs), dead ends and why, conclusions with evidence, decisions made that the user has not seen yet and their alternatives, open questions for the user, remaining steps. A cause worth knowing after this task is done belongs in `docs/debugging.md`, and an idea worth keeping but not approved belongs in `docs/future.md`. List adding either as a remaining step.
 
 ## Another machine
 
