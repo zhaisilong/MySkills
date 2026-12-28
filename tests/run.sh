@@ -58,6 +58,9 @@ ok "scaffold: main has a manifesto" test -f "$main/MANIFESTO.md"
 echo mine > "$main/README.md"
 ok "scaffold: rerun" "$bin/scaffold.sh" main "$main"
 ok "scaffold: existing files are kept" grep -qx mine "$main/README.md"
+for f in $(cd "$main" && find . -name '*.md' ! -path './agents/*' | sed 's|^\./||'); do
+  ok "map: $f is listed in the personal layer" grep -qF "\`$f\`" "$repo/agents/personal.md"
+done
 git -C "$main" init -q
 no "agents: an uncommitted source is refused" "$bin/agents.sh" "$main" --family "$family"
 commit "$main"

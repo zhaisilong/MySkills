@@ -25,32 +25,23 @@ A project is one coordinating `main` repository plus module repositories. Each m
 
 ```
 main/
-  AGENTS.md          generated layers plus the project's own rules
-  README.md          purpose, module map, where to start, local layout
-  MANIFESTO.md       the project's character in about five beliefs
-  ARCHITECTURE.md    how modules fit together
-  NOMENCLATURE.md    project-wide terms and identifier rules
-  CHANGELOG.md       what changed
-  DECISIONS.md       choices with a rejected alternative, until folded into the docs
+  AGENTS.md README.md MANIFESTO.md ARCHITECTURE.md NOMENCLATURE.md CHANGELOG.md DECISIONS.md
   modules.tsv        module list: name, repo, role, depends_on, provides
   modules/           symlinks to local module checkouts, not committed
   agents/family.md   family layer source for AGENTS.md
-  docs/              guide.md, plan.md, inbox/; future.md, debugging.md once needed
+  docs/              guide.md plan.md inbox/
   tmp/ trash/ works/
 module-x/
-  AGENTS.md          generated layers plus this module's project rules
-  README.md          purpose, quick start, entry points, features, known issues
-  ARCHITECTURE.md    how this module works
-  CHANGELOG.md
-  docs/              guide.md, plan.md, inbox/; future.md, debugging.md once needed
+  AGENTS.md README.md ARCHITECTURE.md CHANGELOG.md
+  docs/              guide.md plan.md inbox/
   tmp/ trash/ works/
   <code and tests>
 ```
 
 - **main** links local module checkouts under `modules/`: `ln -s <path> modules/<module>`; search with `rg -L`.
 - **Modules stand alone.** They refer to each other by GitHub URL or name, never by relative path. The one upward reference: a module's NOMENCLATURE only adds to main's.
-- **Root files are long-lived; docs/ changes often.** MANIFESTO says what the project believes and so how it settles a trade-off, and only the author changes it; README, ARCHITECTURE, NOMENCLATURE describe what is true now; CHANGELOG is the timeline; DECISIONS holds decisions only until they settle into those docs. `docs/plan.md` holds approved work and `docs/future.md` directions not yet approved, and there are no other plan files; `docs/inbox/` holds unsorted material and mail between agents (`mail-*.md`). `docs/debugging.md` holds bugs that are still open, or were hard to find and could mislead again, by symptom: a module's own in that module, those between modules in main.
-- **Scratch stays out of Git.** `tmp/` can be wiped (except `tmp/handoff/`), `trash/` holds deletions until the author empties it, `works/` holds run outputs.
+- **Root files are long-lived; docs/ changes often.** What each file holds is listed once, under `Where things go` in the personal layer of AGENTS.md; the templates' opening comments say how to fill it in.
+- **Between modules or inside one.** Main's ARCHITECTURE, NOMENCLATURE, and debugging notes cover what lies between modules; a module's cover that module.
 
 Scaffold only what is needed now: fill in the README's purpose and main's MANIFESTO with the user, never inventing a belief, and leave the rest as skeletons. Add a module MANIFESTO, NOMENCLATURE, or DECISIONS, or any `docs/future.md` or `docs/debugging.md`, only when there is something to put in it.
 
