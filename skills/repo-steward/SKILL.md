@@ -27,6 +27,7 @@ A project is one coordinating `main` repository plus module repositories. Each m
 main/
   AGENTS.md          generated layers plus the project's own rules
   README.md          purpose, module map, where to start, local layout
+  MANIFESTO.md       the project's character in about five beliefs
   ARCHITECTURE.md    how modules fit together
   NOMENCLATURE.md    project-wide terms and identifier rules
   CHANGELOG.md       what changed
@@ -48,10 +49,10 @@ module-x/
 
 - **main** links local module checkouts under `modules/`: `ln -s <path> modules/<module>`; search with `rg -L`.
 - **Modules stand alone.** They refer to each other by GitHub URL or name, never by relative path. The one upward reference: a module's NOMENCLATURE only adds to main's.
-- **Root files are long-lived; docs/ changes often.** README, ARCHITECTURE, NOMENCLATURE describe what is true now; CHANGELOG is the timeline; DECISIONS holds decisions only until they settle into those docs. `docs/plan.md` holds approved work and `docs/future.md` directions not yet approved, and there are no other plan files; `docs/inbox/` holds unsorted material and mail between agents (`mail-*.md`). `docs/debugging.md` holds bugs that are still open, or were hard to find and could mislead again, by symptom: a module's own in that module, those between modules in main.
+- **Root files are long-lived; docs/ changes often.** MANIFESTO says what the project believes and so how it settles a trade-off, and only the author changes it; README, ARCHITECTURE, NOMENCLATURE describe what is true now; CHANGELOG is the timeline; DECISIONS holds decisions only until they settle into those docs. `docs/plan.md` holds approved work and `docs/future.md` directions not yet approved, and there are no other plan files; `docs/inbox/` holds unsorted material and mail between agents (`mail-*.md`). `docs/debugging.md` holds bugs that are still open, or were hard to find and could mislead again, by symptom: a module's own in that module, those between modules in main.
 - **Scratch stays out of Git.** `tmp/` can be wiped (except `tmp/handoff/`), `trash/` holds deletions until the author empties it, `works/` holds run outputs.
 
-Scaffold only what is needed now: fill in the README's purpose with the user and leave the rest as skeletons. Add a module NOMENCLATURE or DECISIONS, or any `docs/future.md` or `docs/debugging.md`, only when there is something to put in it.
+Scaffold only what is needed now: fill in the README's purpose and main's MANIFESTO with the user, never inventing a belief, and leave the rest as skeletons. Add a module MANIFESTO, NOMENCLATURE, or DECISIONS, or any `docs/future.md` or `docs/debugging.md`, only when there is something to put in it.
 
 ## Scaffold
 
@@ -64,7 +65,7 @@ Scaffold only what is needed now: fill in the README's purpose with the user and
 AGENTS.md holds only what an agent cannot read from the code and would get wrong; if deleting a line would cause no mistake, delete it. It stacks three layers, each rule in the narrowest one where it always holds:
 
 - **personal**: holds in every project (`--personal FILE`, `$AGENTS_PERSONAL`, or `agents/personal.md` in this skills repository).
-- **family**: shared contracts of one project, from `<main>/agents/family.md`.
+- **family**: shared contracts of one project, from `<main>/agents/family.md`. A MANIFESTO belief every module must act on goes here too, as one rule, because a module's agent does not see main.
 - **project**: the repository's own `# Project rules`, after the generated blocks.
 
 ```sh

@@ -7,7 +7,7 @@ usage() {
   cat <<EOF
 Usage: scaffold.sh <main|module|vendors> <target> [--name NAME]
 
-  main     coordinating repository: README, ARCHITECTURE, NOMENCLATURE, DECISIONS, modules.tsv, modules/
+  main     coordinating repository: README, MANIFESTO, ARCHITECTURE, NOMENCLATURE, DECISIONS, modules.tsv, modules/
   module   regular module: README, ARCHITECTURE
   vendors  vendors module: like module, with an upstream list and pip install -e . in the README
   --name   name written into the templates, default the target directory name; letters, digits, dot, underscore, hyphen only

@@ -22,4 +22,4 @@ The symlinks under `modules/` are not under version control; everyone creates th
 
 ## Docs
 
-[Architecture](ARCHITECTURE.md) · [Nomenclature](NOMENCLATURE.md) · [Guide](docs/guide.md) · [Plan](docs/plan.md) · [Changelog](CHANGELOG.md) · [Decisions](DECISIONS.md)
+[Manifesto](MANIFESTO.md) · [Architecture](ARCHITECTURE.md) · [Nomenclature](NOMENCLATURE.md) · [Guide](docs/guide.md) · [Plan](docs/plan.md) · [Changelog](CHANGELOG.md) · [Decisions](DECISIONS.md)

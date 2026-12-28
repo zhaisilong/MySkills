@@ -40,6 +40,7 @@ Restart the tool if a newly installed skill is not listed. If a skill disappears
 ## Conventions
 
 - Each skill lives in `skills/<skill>/SKILL.md`, with the directory name matching `name`; scripts and resources it needs sit in the same directory.
+- [MANIFESTO.md](MANIFESTO.md) says what this repository believes; only the author changes it.
 - `agents/personal.md` is the single source of the author's personal AGENTS layer; repo-steward's `agents.sh` copies it into each repository's AGENTS.md by default; others can pass their own with `--personal` or `$AGENTS_PERSONAL`. Edit it only here.
 - Skills can be installed one by one: a skill that leaves an approval to another says what to do when that one is missing, and picks the stricter side.
 - Everything in this repository is written in English.
