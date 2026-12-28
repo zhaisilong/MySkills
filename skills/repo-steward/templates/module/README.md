@@ -16,7 +16,7 @@
 
 ## Known issues
 
-<!-- Limitations users will hit; temporary blockers are in docs/plan.md. -->
+<!-- Limitations users will hit; open bugs are in docs/debugging.md, planned work in docs/plan.md. -->
 
 ## Docs
 

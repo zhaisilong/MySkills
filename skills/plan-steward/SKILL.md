@@ -9,7 +9,7 @@ How to write a project's two plan files. `docs/plan.md` is the work the author h
 
 ## Rules
 
-- **Two files.** Approved phases, ad-hoc tasks, and sub-plans go in `docs/plan.md`; everything not approved goes in `docs/future.md`, created with its first entry. Never create another plan file. An entry lives in one of the two; if a file grows, compress it.
+- **Two files.** Approved phases, ad-hoc tasks, and sub-plans go in `docs/plan.md`; directions and ideas not approved go in `docs/future.md`, created with its first entry. A bug nobody has decided to fix is neither: it stays in `docs/debugging.md`. Never create another plan file. An entry lives in one of the two; if a file grows, compress it.
 - **The author steers.** Edit either file when the author asks or has approved the change; otherwise propose it.
 
 ### docs/plan.md

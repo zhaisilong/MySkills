@@ -37,7 +37,7 @@ Decide whether finished work is ready to commit or push, then do it within the a
 - `docs/debugging.md`: saves the next person from finding the same cause twice, and keeps bugs left unfixed. Most fixes add nothing.
   - **When.** Add an entry for a known bug left unfixed. For a fixed one, only when all three hold: the cause was hard to find; it may come back or mislead someone again; and the code, its comments, and its tests do not show it. Create the file with its first entry.
   - **What.** Newest first, the symptom as it appears to whoever hits it as `## heading`, then one line each: `Cause`, `Fix` (or workaround), `Check` (how to tell it is this one), `Seen` (date and short sha). An unfixed bug has `Fix: open`. Mark a cause that is not confirmed.
-  - **How.** Commit it with the fix; it needs no separate confirmation. Name every bug left open in the report; once the author wants it fixed, it also gets an item in `docs/plan.md`. When it is fixed, update the entry, or delete it if the three conditions do not hold. A limitation users will hit goes in the README.
+  - **How.** Commit it with the fix; it needs no separate confirmation. Name every bug left open in the report, and propose rather than make the edits other files need: an item in `docs/plan.md` if the author wants it fixed, a README line if users will hit it. When it is fixed, update the entry, or delete it if the three conditions do not hold.
 
 ## Verdict
 

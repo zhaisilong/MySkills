@@ -33,7 +33,7 @@ Classify against the released version and the approved target.
 
 | Level | For | Edit and commit |
 | --- | --- | --- |
-| none | inspection, planning, work inside the approved target | nothing to edit |
+| none | inspection, planning, edits not yet ready to commit | nothing to edit |
 | dev | another iteration toward an approved target | agent, under rule 2 |
 | patch | compatible corrections: bugs, docs, tests, dependencies | agent, under rule 2 |
 | minor | new commands, options, formats, layouts; breaking changes before v1.0.0 | after author approval |

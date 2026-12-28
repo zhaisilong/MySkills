@@ -5,7 +5,7 @@ description: Review code and tests without running them - a repository, a direct
 
 # Code Steward
 
-Help the reader decide what is worth changing and why. Reply in the conversation, in the user's language; write no files unless asked.
+Help the reader decide what is worth changing and why. Reply in the conversation, in the user's language; write no files unless asked: bugs found go in the report, not in `docs/debugging.md`.
 
 ## Scope
 
