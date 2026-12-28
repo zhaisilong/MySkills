@@ -37,7 +37,7 @@ Decide whether finished work is ready to commit or push, then do it within the a
 - `docs/debugging.md`: saves the next person from finding the same cause twice. Most fixes add nothing.
   - **When.** Add an entry only when all three hold: the cause was hard to find; it may come back or mislead someone again; and the code, its comments, and its tests do not show it. Create the file with its first entry.
   - **What.** Newest first, the symptom as it appears to whoever hits it as `## heading`, then one line each: `Cause`, `Fix` (or workaround), `Check` (how to tell it is this one), `Seen` (date and short sha). Mark a cause that is not confirmed.
-  - **How.** Commit it with the fix; it needs no separate confirmation. An unfixed bug is an item in `docs/plan.md`, and a limitation users will hit goes in the README.
+  - **How.** Commit it with the fix; it needs no separate confirmation. An unfixed bug is an item in `docs/plan.md` once the author wants it fixed and an entry in `docs/future.md` until then; a limitation users will hit goes in the README.
 
 ## Verdict
 

@@ -18,7 +18,7 @@ Settle what the version is, what a change means for it, who decides, and whether
 
 - `vmajor.minor.patch.devN`, with the `v` in docs and CHANGELOG: `v0.4.0.dev2`. `devN` counts from `dev1` and precedes its release: `v0.4.0.dev2` < `v0.4.0`.
 - Package files drop the `v` and use their own syntax: `0.4.0.dev2` (PEP 440), `0.4.0-dev.2` (semver).
-- Below `v1.0.0` is development: fast iteration, internal interfaces change in place. `v1.0.0` and later is stable: users rely on public interfaces. Any major above the current released major is future: goals only, until the author approves it as a target.
+- Below `v1.0.0` is development: fast iteration, internal interfaces change in place. `v1.0.0` and later is stable: users rely on public interfaces. Any major above the current released major is future: goals only, kept in `docs/future.md`, until the author approves it as a target.
 - `v1.0.0` is a promise to users; only the author makes it.
 
 ## Current versions

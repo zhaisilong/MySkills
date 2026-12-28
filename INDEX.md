@@ -16,7 +16,7 @@
 
 ## Planning
 
-- [plan-steward](skills/plan-steward/SKILL.md): format rules for `docs/plan.md`, the single plan file for work that spans sessions: phases with a done-when line, items with a check, stable ids, and finished phases removed. Planning the current task is left to the agent's plan mode.
+- [plan-steward](skills/plan-steward/SKILL.md): format rules for the two plan files: `docs/plan.md` for approved work that spans sessions (phases with a done-when line, items with a check, stable ids, finished phases removed) and `docs/future.md` for directions not yet approved. Planning the current task is left to the agent's plan mode.
 
 ## Sessions
 

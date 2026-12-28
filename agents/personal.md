@@ -4,5 +4,5 @@ These hold in every project; a lower layer overrides one only by naming it.
 
 - Work on `main`: pull before starting, rebase before pushing, never force push.
 - Commit the work the author asked for as a dev or patch version without asking. Minor and major versions, changes to a stable or preview interface, any other commit, and every push need the author's approval; push a few key commits at a time.
-- Plans live only in `docs/plan.md`.
+- Plans live only in `docs/plan.md` (approved work) and `docs/future.md` (directions not yet approved; never start work from it).
 - Before debugging, search `docs/debugging.md` if it exists. After a bug that was hard to find and could mislead again, add it there: the symptom as heading, then `Cause`, `Fix`, `Check`, `Seen`.
