@@ -29,11 +29,11 @@ Decide whether finished work is ready to commit or push, then do it within the a
 ## Records
 
 - `CHANGELOG.md`: user-visible changes, newest first, behavior and impact rather than implementation. Keep the existing format; otherwise `## vX.Y.Z - YYYY-MM-DD` with `Added`, `Changed`, `Fixed`, `Removed` entries. A target not yet released is headed `Unreleased`.
-- `DECISIONS.md`: keeps a choice from being undone by someone who does not know why it was made. Most changes add nothing.
+- `DECISIONS.md`: a holding area that keeps a choice from being undone by someone who does not know why it was made, until the docs carry it. Most changes add nothing.
   - **When.** Draft an entry only when all three hold: a real alternative was weighed and rejected; the choice constrains later work or is costly to reverse; and the code and CHANGELOG do not show the reason. A removal, rename, interface change, fix, or refactor does not qualify by its kind.
   - **What.** Newest first, `## YYYY-MM-DD Title`, then one line each: `Context` (what forced the choice), `Decision`, `Rejected` (the alternative and why it lost), `Impact` (what later work must respect). If `Rejected` would be empty or made up, there is no entry.
   - **How.** Show the draft in the report, add it once the user confirms, and commit it with the code. A commit the agent may make alone does not wait for it; the entry follows in a later commit.
-  - **After.** Do not rewrite old entries. A reversal is a new entry that names the one it replaces; doc-steward folds settled ones into the docs.
+  - **After.** Do not rewrite old entries. A reversal is a new entry that names the one it replaces. Entries are temporary: once the code follows one and no one is reconsidering it, list it in the report as ready to fold, with the doc it belongs in. doc-steward folds it there and deletes the entry.
 - `docs/debugging.md`: saves the next person from finding the same cause twice, and keeps bugs left unfixed. Most fixes add nothing.
   - **When.** Add an entry for a known bug left unfixed. For a fixed one, only when all three hold: the cause was hard to find; it may come back or mislead someone again; and the code, its comments, and its tests do not show it. Create the file with its first entry.
   - **What.** Newest first, the symptom as it appears to whoever hits it as `## heading`, then one line each: `Cause`, `Fix` (or workaround), `Check` (how to tell it is this one), `Seen` (date and short sha). An unfixed bug has `Fix: open`. Mark a cause that is not confirmed.
