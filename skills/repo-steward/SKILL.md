@@ -67,4 +67,4 @@ Layers are copied, not linked, because a cloud agent often sees one repository. 
 
 Sources must be committed, so in a new project the order is: scaffold main, let the user run `git init` and commit it, then run `agents.sh` for main and each module with `--family <main>/agents/family.md`.
 
-Out of scope: language-specific files (pyproject.toml, package.json), and CLAUDE.md or other agent files. For Claude Code, the user can add a CLAUDE.md with the single line `@AGENTS.md`.
+Out of scope: language-specific files (pyproject.toml, package.json), and CLAUDE.md or other agent files. Codex and Antigravity read AGENTS.md directly; for Claude Code, the user can add a CLAUDE.md with the single line `@AGENTS.md`.

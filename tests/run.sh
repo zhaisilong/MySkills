@@ -30,10 +30,12 @@ cp -R "$root/README.md" "$root/INDEX.md" "$root/agents" "$root/scripts" "$root/s
 git -C "$repo" init -q
 commit "$repo"
 
-# Skill layout
+# Skill layout. 1024 characters is the longest description every tool accepts.
+short() { [ "$(sed -n 's/^description: //p' "$1" | wc -m)" -le 1024 ]; }
 for d in "$repo"/skills/*/; do
   s=$(basename "$d")
   ok "layout: $s name matches its directory" grep -qx "name: $s" "$d/SKILL.md"
+  ok "layout: $s has a short enough description" short "$d/SKILL.md"
   ok "layout: $s is in the index" grep -qF "(skills/$s/SKILL.md)" "$repo/INDEX.md"
 done
 
@@ -48,6 +50,29 @@ ok "install: --uninstall --all" "$repo/scripts/install.sh" --dir "$dest" --unins
 no "install: the stale link is gone" test -L "$dest/mail-steward"
 ok "install: a foreign link is left alone" test -L "$dest/foreign"
 mv "$tmp/removed" "$repo/skills/mail-steward"
+
+# install.sh for Antigravity: copies in a project, symlinks at user level
+p="$tmp/my project"
+mkdir "$p"
+ag() { "$repo/scripts/install.sh" --project "$p" --for antigravity "$@"; }
+skill="$p/.agents/skills/repo-steward"
+ok "antigravity: user level links into ~/.agents/skills" "$repo/scripts/install.sh" --for antigravity repo-steward
+ok "antigravity: user level is a symlink" test -L "$HOME/.agents/skills/repo-steward"
+ok "antigravity: a codex project link comes first" "$repo/scripts/install.sh" --project "$p" --for codex repo-steward
+ok "antigravity: project install" ag repo-steward
+no "antigravity: project skill is not a symlink" test -L "$skill"
+ok "antigravity: scripts stay executable" test -x "$skill/scripts/agents.sh"
+ok "antigravity: --list says up to date" has "$(ag --list)" "copy, up to date"
+echo edit >> "$skill/SKILL.md"
+ok "antigravity: --list says it differs" has "$(ag --list)" "copy, differs"
+no "antigravity: a changed copy is not overwritten" ag repo-steward
+no "antigravity: a changed copy is not removed" ag --uninstall repo-steward
+ok "antigravity: the changed copy is still there" grep -qx edit "$skill/SKILL.md"
+ok "antigravity: --update refreshes it" ag --update repo-steward
+no "antigravity: still a copy after --update" test -L "$skill"
+ok "antigravity: --update backs up the edit" grep -rqx edit "$p/.agents/skills-backup"
+ok "antigravity: --uninstall removes an unchanged copy" ag --uninstall repo-steward
+no "antigravity: the copy is gone" test -e "$skill"
 
 # scaffold.sh and agents.sh
 bin="$repo/skills/repo-steward/scripts"

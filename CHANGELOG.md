@@ -33,6 +33,7 @@ Format: `## vX.Y.Z - YYYY-MM-DD`, newest first. Start each entry with Added, Cha
 - Changed: DECISIONS entries no longer wait for someone to remember them. change-steward lists settled ones as ready to fold, with the doc each belongs in, and a doc-steward pass leaves only unsettled ones. code-steward also looks in ARCHITECTURE for the reason behind a choice, since that is where folded decisions go.
 - Added: `MANIFESTO.md`, about five beliefs that give a project its character and settle its trade-offs; only the author changes it. repo-steward scaffolds it for main, and a module may have its own. The personal AGENTS layer and code-steward go by it, and doc-steward proposes lasting preferences for it. An existing main gets one by rerunning `scaffold.sh`, which skips every file already there. This repository now has one too.
 - Fixed: version-steward no longer lists work inside the approved target under both `none` and `dev`; it is `dev`. code-steward reports the bugs it finds without writing them to `docs/debugging.md`.
+- Added: Google Antigravity support. User-level installs already reach it, because it reads `~/.agents/skills` like Codex. For one project, `install.sh --project DIR --for antigravity` copies the skills, since Antigravity ignores project symlinks that lead outside the project; `--update` refreshes copies, and `--uninstall` removes unchanged ones. `--list` now says whether a copy matches the repository.
 
 ## v1.9.1 - 2026-12-17
 
