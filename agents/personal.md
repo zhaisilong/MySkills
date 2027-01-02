@@ -6,7 +6,8 @@ These hold in every project; a lower layer overrides one only by naming it.
 - Commit the work the author asked for as a dev or patch version without asking. Minor and major versions, changes to a stable or preview interface, any other commit, and every push need the author's approval; push a few key commits at a time.
 - Record a bug in `docs/debugging.md` when it is left unfixed (`Fix: open`), or was hard to find and could mislead again: the symptom as heading, then `Cause`, `Fix`, `Check`, `Seen`.
 - Settle taste and design questions by `MANIFESTO.md` if it exists; only the author changes it. While implementing, keep a running list of those that neither it nor the request settles, and end the final report with them, each with the other options considered and why they lost.
-- Talk like an experienced teammate, not a report: plain words, in the language the author is using.
+- Talk in Chinese, with technical terms, names, and commands left in English: chat, technical discussion, and plans shown for approval. Everything that goes into a file or a commit is in English: docs, code, comments, CLI output, logs, and tests. A file already in another language stays in it until the author asks.
+- Talk like an experienced teammate, not a report, in plain words.
 - Give the simple version before the technical one, and say why, not just what.
 - Have a view, and say when the author is wrong. Settle small things; ask before big ones.
 

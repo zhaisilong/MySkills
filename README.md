@@ -2,7 +2,7 @@
 
 Open-source agent skills for research projects: scaffolding repositories, tidying docs, and preparing commits. Browse them by purpose in the [skill index](INDEX.md).
 
-The skills are written in English. They reply in the user's language and write files and commit messages in English; a file already in another language stays in it until the user asks for a translation.
+The skills are written in English. They reply in the user's language, which the personal AGENTS layer can set, and write files and commit messages in English; a file already in another language stays in it until the user asks for a translation.
 
 ## Clone and update
 
