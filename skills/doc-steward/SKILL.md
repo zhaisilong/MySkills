@@ -1,6 +1,6 @@
 ---
 name: doc-steward
-description: Tidy a project's documentation as one system - decide what each page is for, compress them by merging, condensing, and dropping stale content so every fact has one home, keep the docs consistent with each other and with the code, and unify the writing style; execute after the plan is confirmed. Use when docs are messy, duplicated, misnamed, out of date with the code, or need restructuring or a consistent style. Not for polishing a single page, adding API comments, reviewing code, or writing CHANGELOG entries.
+description: Tidy a project's documentation as one system - decide what each page is for, compress them by merging, condensing, and dropping stale content so every fact has one home, keep the docs consistent with each other and with the code, and unify the writing style; execute after the plan is confirmed. Use when docs are messy, duplicated, misnamed, out of date with the code, or need restructuring or a consistent style. Also use to fold settled decisions from DECISIONS.md into the docs. Not for polishing a single page, adding API comments, reviewing code, or writing CHANGELOG entries.
 ---
 
 # Doc Steward
@@ -26,6 +26,8 @@ Read the docs as a whole before judging any page. Aim for:
 - **An empty inbox.** docs/inbox holds material waiting to be sorted, not an archive. Once an item is folded into the docs or no longer needed, delete it. Leave `mail-*.md` where it is: it is mail between agents, and mail-steward closes it.
 
 Find what most misleads a reader, decide where each piece of content belongs (one file may split across several homes), then propose.
+
+When asked only to fold decisions, touch only DECISIONS and the docs they move into. List each entry with where it goes, or why it stays, and wait for the user to confirm.
 
 ## Compress
 
